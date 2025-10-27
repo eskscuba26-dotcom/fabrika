@@ -122,13 +122,13 @@ function AppContent() {
   }
 
   return (
-    <div className="flex h-screen bg-slate-950 text-white">
+    <div className="flex h-screen bg-black text-white">
       <Sidebar isOpen={sidebarOpen} toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col lg:ml-64">
         {/* Top Bar */}
-        <header className="bg-slate-900 border-b border-slate-700 px-6 py-4 flex items-center justify-between">
+        <header className="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="lg:hidden text-slate-300 hover:text-white"
