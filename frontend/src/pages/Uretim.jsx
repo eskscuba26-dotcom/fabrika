@@ -77,6 +77,17 @@ const Uretim = () => {
     }
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bu üretim kaydını silmek istediğinizden emin misiniz?")) return;
+    try {
+      await axios.delete(`${API}/uretim/${id}`);
+      toast.success("Üretim kaydı silindi!");
+      fetchData();
+    } catch (error) {
+      toast.error("Silme başarısız");
+    }
+  };
+
   const formatNumber = (num) => {
     return new Intl.NumberFormat('tr-TR', {
       minimumFractionDigits: 0,
