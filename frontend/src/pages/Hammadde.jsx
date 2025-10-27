@@ -232,6 +232,8 @@ const Hammadde = () => {
                   <td className="py-3 px-4 text-white font-medium">{item.ad}</td>
                   <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.miktar)}</td>
                   <td className="py-3 px-4 text-slate-300">{item.birim}</td>
+                  <td className="text-right py-3 px-4 text-green-400">{formatNumber(item.birim_fiyat)}</td>
+                  <td className="py-3 px-4 text-slate-300">{item.para_birimi}</td>
                   <td className="py-3 px-4 text-slate-400 text-xs">
                     {new Date(item.created_at).toLocaleDateString('tr-TR')}
                   </td>
