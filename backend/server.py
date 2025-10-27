@@ -257,6 +257,31 @@ async def get_uretim():
     
     return uretim_list
 
+@api_router.get("/uretim/ozet")
+async def get_uretim_ozet():
+    """Üretim özetini getir"""
+    uretim_list = await db.uretim.find({}, {"_id": 0}).to_list(1000)
+    
+    toplam_adet = 0
+    normal_stok = 0
+    kesilmis_stok = 0
+    
+    for item in uretim_list:
+        adet = item.get("adet", 0)
+        tip = item.get("tip", "normal")
+        
+        toplam_adet += adet
+        if tip == "normal":
+            normal_stok += adet
+        elif tip == "kesilmis":
+            kesilmis_stok += adet
+    
+    return {
+        "toplam_uretim": toplam_adet,
+        "normal_stok": normal_stok,
+        "kesilmis_stok": kesilmis_stok
+    }
+
 # Maliyet endpoint
 @api_router.get("/maliyet", response_model=List[MaliyetItem])
 async def get_maliyet():
