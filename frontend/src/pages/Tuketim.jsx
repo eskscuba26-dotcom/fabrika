@@ -113,6 +113,20 @@ const Tuketim = () => {
     }
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bu tüketim kaydını silmek istediğinizden emin misiniz?")) {
+      return;
+    }
+    try {
+      await axios.delete(`${API}/tuketim/${id}`);
+      toast.success("Tüketim kaydı silindi!");
+      fetchData();
+    } catch (error) {
+      console.error("Silme hatası:", error);
+      toast.error("Silme başarısız");
+    }
+  };
+
   const formatNumber = (num) => {
     return new Intl.NumberFormat('tr-TR', {
       minimumFractionDigits: 0,
