@@ -100,7 +100,8 @@ class HammaddeCreate(BaseModel):
     ad: str
     miktar: float
     birim: str = "kg"
-    birim_fiyat: float = 0  # TL/kg veya TL/adet
+    para_birimi: str = "TL"  # TL, Euro, Dolar
+    birim_fiyat: float = 0
 
 class HammaddeItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -109,7 +110,62 @@ class HammaddeItem(BaseModel):
     ad: str
     miktar: float
     birim: str = "kg"
+    para_birimi: str = "TL"
     birim_fiyat: float = 0
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class SevkiyatCreate(BaseModel):
+    tarih: str
+    alici_firma: str
+    kalinlik: float
+    en: float
+    metre: float
+    metrekare: float
+    adet: int
+    irsaliye_no: str
+    arac_plaka: str
+    sofor: str
+    cikis_saati: str
+
+class Sevkiyat(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    tarih: str
+    alici_firma: str
+    kalinlik: float
+    en: float
+    metre: float
+    metrekare: float
+    adet: int
+    irsaliye_no: str
+    arac_plaka: str
+    sofor: str
+    cikis_saati: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class KesilenUrunCreate(BaseModel):
+    ana_kalinlik: float
+    ana_en: float
+    ana_metre: float
+    ana_metrekare: float
+    kesilen_kalinlik: float
+    kesilen_en: float
+    kesilen_boy: float  # cm
+
+class KesilenUrun(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    ana_kalinlik: float
+    ana_en: float
+    ana_metre: float
+    ana_metrekare: float
+    kesilen_kalinlik: float
+    kesilen_en: float
+    kesilen_boy: float
+    cikan_adet: int  # Hesaplanacak
+    bobinden_adet: int  # Hesaplanacak
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class HammaddeStokCreate(BaseModel):
