@@ -314,6 +314,7 @@ const Tuketim = () => {
                 <th className="text-right py-3 px-4 text-slate-300">Talk (1.5%)</th>
                 <th className="text-right py-3 px-4 text-slate-300">Fire</th>
                 <th className="text-right py-3 px-4 text-slate-300">Gaz</th>
+                {isAdmin() && <th className="text-center py-3 px-4 text-slate-300">İşlem</th>}
               </tr>
             </thead>
             <tbody>
