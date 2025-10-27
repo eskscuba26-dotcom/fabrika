@@ -130,7 +130,7 @@ const Hammadde = () => {
 
       {/* Stok Güncelleme Formu - Sadece Admin */}
       {isAdmin() && (
-        <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+        <div className="bg-black border border-slate-800 rounded-xl p-6">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
             <Package className="h-5 w-5 text-indigo-400" />
             Stok Güncelle
