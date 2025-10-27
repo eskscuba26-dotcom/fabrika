@@ -342,15 +342,39 @@ async def get_all_users(current_user: dict = Depends(require_admin)):
 # Hammadde Listesi endpoints (Yeni)
 @api_router.post("/hammadde", response_model=HammaddeItem)
 async def create_hammadde(input: HammaddeCreate, current_user: dict = Depends(require_admin)):
-    """Yeni hammadde ekle - Sadece admin"""
-    hammadde_dict = input.model_dump()
-    hammadde_obj = HammaddeItem(**hammadde_dict)
+    """Yeni hammadde ekle veya mevcut hammaddeye ekle - Sadece admin"""
+    # Aynı isimde hammadde var mı?
+    existing = await db.hammadde_listesi.find_one({"ad": input.ad}, {"_id": 0})
     
-    doc = hammadde_obj.model_dump()
-    doc['created_at'] = doc['created_at'].isoformat()
-    
-    await db.hammadde_listesi.insert_one(doc)
-    return hammadde_obj
+    if existing:
+        # Varsa miktarı EKLE
+        new_miktar = existing.get('miktar', 0) + input.miktar
+        new_birim_fiyat = input.birim_fiyat if input.birim_fiyat > 0 else existing.get('birim_fiyat', 0)
+        
+        await db.hammadde_listesi.update_one(
+            {"ad": input.ad},
+            {"$set": {
+                "miktar": new_miktar,
+                "birim_fiyat": new_birim_fiyat,
+                "para_birimi": input.para_birimi,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }}
+        )
+        
+        updated = await db.hammadde_listesi.find_one({"ad": input.ad}, {"_id": 0})
+        if isinstance(updated.get('created_at'), str):
+            updated['created_at'] = datetime.fromisoformat(updated['created_at'])
+        return HammaddeItem(**updated)
+    else:
+        # Yoksa yeni ekle
+        hammadde_dict = input.model_dump()
+        hammadde_obj = HammaddeItem(**hammadde_dict)
+        
+        doc = hammadde_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        await db.hammadde_listesi.insert_one(doc)
+        return hammadde_obj
 
 @api_router.get("/hammadde", response_model=List[HammaddeItem])
 async def get_hammadde_list(current_user: dict = Depends(get_current_user)):
