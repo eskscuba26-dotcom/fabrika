@@ -116,6 +116,73 @@ class MaliyetItem(BaseModel):
 async def root():
     return {"message": "Fabrika Stok Sistemi"}
 
+# Hammadde Stok endpoints
+@api_router.get("/hammadde-stok", response_model=HammaddeStok)
+async def get_hammadde_stok():
+    """Güncel hammadde stok durumunu getir"""
+    stok = await db.hammadde_stok.find_one({}, {"_id": 0})
+    
+    if not stok:
+        # İlk stok kaydı oluştur
+        default_stok = HammaddeStok()
+        doc = default_stok.model_dump()
+        doc['updated_at'] = doc['updated_at'].isoformat()
+        await db.hammadde_stok.insert_one(doc)
+        return default_stok
+    
+    if isinstance(stok.get('updated_at'), str):
+        stok['updated_at'] = datetime.fromisoformat(stok['updated_at'])
+    
+    return stok
+
+@api_router.post("/hammadde-stok", response_model=HammaddeStok)
+async def update_hammadde_stok(input: HammaddeStokCreate):
+    """Hammadde stoklarını güncelle (ekle/azalt)"""
+    # Mevcut stoku al
+    current_stok = await db.hammadde_stok.find_one({}, {"_id": 0})
+    
+    if not current_stok:
+        # İlk kayıt
+        stok_obj = HammaddeStok(**input.model_dump())
+    else:
+        # Mevcut stoka ekle
+        if isinstance(current_stok.get('updated_at'), str):
+            current_stok['updated_at'] = datetime.fromisoformat(current_stok['updated_at'])
+        
+        stok_obj = HammaddeStok(
+            id=current_stok.get('id', str(uuid.uuid4())),
+            gaz=current_stok.get('gaz', 0) + input.gaz,
+            petkim=current_stok.get('petkim', 0) + input.petkim,
+            estol=current_stok.get('estol', 0) + input.estol,
+            talk=current_stok.get('talk', 0) + input.talk,
+            masura_100=current_stok.get('masura_100', 0) + input.masura_100,
+            masura_120=current_stok.get('masura_120', 0) + input.masura_120,
+            masura_150=current_stok.get('masura_150', 0) + input.masura_150,
+            masura_200=current_stok.get('masura_200', 0) + input.masura_200
+        )
+    
+    # Güncelle veya ekle
+    doc = stok_obj.model_dump()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    
+    await db.hammadde_stok.delete_many({})  # Eski kaydı sil
+    await db.hammadde_stok.insert_one(doc)
+    
+    return stok_obj
+
+@api_router.put("/hammadde-stok/set", response_model=HammaddeStok)
+async def set_hammadde_stok(input: HammaddeStokCreate):
+    """Hammadde stoklarını doğrudan ayarla (üzerine yaz)"""
+    stok_obj = HammaddeStok(**input.model_dump())
+    
+    doc = stok_obj.model_dump()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    
+    await db.hammadde_stok.delete_many({})
+    await db.hammadde_stok.insert_one(doc)
+    
+    return stok_obj
+
 # Tüketim endpoints
 @api_router.post("/tuketim", response_model=Tuketim)
 async def create_tuketim(input: TuketimCreate):
