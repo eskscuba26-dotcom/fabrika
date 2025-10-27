@@ -1,3 +1,4 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const Kullanici = () => {
+  const { isAdmin } = useAuth();
   const [kullaniciList, setKullaniciList] = useState([]);
   const [loading, setLoading] = useState(false);
   
