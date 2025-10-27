@@ -319,8 +319,10 @@ async def get_maliyet():
                 maliyet_list.append(MaliyetItem(
                     tarih=uretim['tarih'],
                     model=uretim['model'],
-                    hacim=uretim['hacim'],
-                    fire=uretim['fire'],
+                    adet=uretim.get('adet', 0),
+                    tip=uretim.get('tip', 'normal'),
+                    hacim=uretim.get('hacim', 0),
+                    fire=uretim.get('fire', 0),
                     gaz_payi=0,
                     petkim=0,
                     estol=0,
@@ -330,28 +332,58 @@ async def get_maliyet():
             continue
         
         # Toplam hacim hesapla
-        toplam_hacim = sum(u['hacim'] for u in uretimler)
+        toplam_hacim = sum(u.get('hacim', 0) for u in uretimler)
         
         if toplam_hacim == 0:
+            # Hacim yoksa düz paylaştır
+            adet_toplam = sum(u.get('adet', 0) for u in uretimler)
+            for uretim in uretimler:
+                if adet_toplam > 0:
+                    adet_orani = uretim.get('adet', 0) / adet_toplam
+                else:
+                    adet_orani = 0
+                
+                gaz_payi = tuketim.get('gaz', 0) * adet_orani
+                petkim_payi = tuketim.get('petkim', 0) * adet_orani
+                estol_payi = tuketim.get('estol', 0) * adet_orani
+                talk_payi = tuketim.get('talk', 0) * adet_orani
+                
+                toplam = gaz_payi + petkim_payi + estol_payi + talk_payi + uretim.get('fire', 0)
+                
+                maliyet_list.append(MaliyetItem(
+                    tarih=uretim['tarih'],
+                    model=uretim['model'],
+                    adet=uretim.get('adet', 0),
+                    tip=uretim.get('tip', 'normal'),
+                    hacim=uretim.get('hacim', 0),
+                    fire=uretim.get('fire', 0),
+                    gaz_payi=round(gaz_payi, 2),
+                    petkim=round(petkim_payi, 2),
+                    estol=round(estol_payi, 2),
+                    talk=round(talk_payi, 2),
+                    toplam_hammadde=round(toplam, 2)
+                ))
             continue
         
         # Her üretim için gaz payını hesapla
         for uretim in uretimler:
-            hacim_orani = uretim['hacim'] / toplam_hacim
-            gaz_payi = tuketim['gaz'] * hacim_orani
+            hacim_orani = uretim.get('hacim', 0) / toplam_hacim
+            gaz_payi = tuketim.get('gaz', 0) * hacim_orani
             
             # Diğer hammaddeleri de oranla
-            petkim_payi = tuketim['petkim'] * hacim_orani
-            estol_payi = tuketim['estol'] * hacim_orani
-            talk_payi = tuketim['talk'] * hacim_orani
+            petkim_payi = tuketim.get('petkim', 0) * hacim_orani
+            estol_payi = tuketim.get('estol', 0) * hacim_orani
+            talk_payi = tuketim.get('talk', 0) * hacim_orani
             
-            toplam = gaz_payi + petkim_payi + estol_payi + talk_payi + uretim['fire']
+            toplam = gaz_payi + petkim_payi + estol_payi + talk_payi + uretim.get('fire', 0)
             
             maliyet_list.append(MaliyetItem(
                 tarih=uretim['tarih'],
                 model=uretim['model'],
-                hacim=uretim['hacim'],
-                fire=uretim['fire'],
+                adet=uretim.get('adet', 0),
+                tip=uretim.get('tip', 'normal'),
+                hacim=uretim.get('hacim', 0),
+                fire=uretim.get('fire', 0),
                 gaz_payi=round(gaz_payi, 2),
                 petkim=round(petkim_payi, 2),
                 estol=round(estol_payi, 2),
