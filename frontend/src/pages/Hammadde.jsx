@@ -65,7 +65,9 @@ const Hammadde = () => {
       setFormData({
         ad: '',
         miktar: '',
-        birim: 'kg'
+        birim: 'kg',
+        para_birimi: 'TL',
+        birim_fiyat: ''
       });
       
       fetchData();
