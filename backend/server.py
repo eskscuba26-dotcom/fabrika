@@ -310,7 +310,8 @@ async def update_hammadde_stok(input: HammaddeStokCreate, current_user: dict = D
     return stok_obj
 
 @api_router.put("/hammadde-stok/set", response_model=HammaddeStok)
-async def set_hammadde_stok(input: HammaddeStokCreate):
+async def set_hammadde_stok(input: HammaddeStokCreate, current_user: dict = Depends(require_admin)):
+    """Hammadde stoklarını doğrudan ayarla (üzerine yaz) - Sadece admin"""
     """Hammadde stoklarını doğrudan ayarla (üzerine yaz)"""
     stok_obj = HammaddeStok(**input.model_dump())
     
