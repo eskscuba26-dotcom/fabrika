@@ -174,6 +174,25 @@ const Tuketim = () => {
                 data-testid="tarih-input"
               />
             </div>
+
+            <div>
+              <Label htmlFor="makine" className="text-slate-300">Makine *</Label>
+              <Select 
+                value={formData.makine} 
+                onValueChange={(value) => setFormData({...formData, makine: value})}
+              >
+                <SelectTrigger className="bg-slate-950 border-slate-800 text-white" data-testid="makine-select">
+                  <SelectValue placeholder="Makine seçin" />
+                </SelectTrigger>
+                <SelectContent className="bg-slate-900 border-slate-800 text-white">
+                  <SelectItem value="Makine 1">Makine 1</SelectItem>
+                  <SelectItem value="Makine 2">Makine 2</SelectItem>
+                  <SelectItem value="Makine 3">Makine 3</SelectItem>
+                  <SelectItem value="Makine 4">Makine 4</SelectItem>
+                  <SelectItem value="Makine 5">Makine 5</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
