@@ -19,6 +19,7 @@ const Tuketim = () => {
   
   const [formData, setFormData] = useState({
     tarih: new Date().toISOString().split('T')[0],
+    makine: '',
     petkim: '',
     estol: '',
     talk: '',
