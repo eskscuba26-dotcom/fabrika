@@ -97,7 +97,7 @@ const Hammadde = () => {
   const formatNumber = (num) => {
     return new Intl.NumberFormat('tr-TR', {
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0
+      maximumFractionDigits: 2
     }).format(num || 0);
   };
 
