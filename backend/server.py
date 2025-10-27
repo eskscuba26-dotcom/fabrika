@@ -577,6 +577,14 @@ async def get_uretim_ozet(current_user: dict = Depends(get_current_user)):
         "kesilmis_stok": kesilmis_stok
     }
 
+@api_router.delete("/uretim/{uretim_id}")
+async def delete_uretim(uretim_id: str, current_user: dict = Depends(require_admin)):
+    """Üretim sil - Sadece admin"""
+    result = await db.uretim.delete_one({"id": uretim_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Üretim bulunamadı")
+    return {"message": "Üretim silindi"}
+
 # Kullanıcı endpoints
 @api_router.post("/kullanici", response_model=Kullanici)
 async def create_kullanici(input: KullaniciCreate, current_user: dict = Depends(require_admin)):
