@@ -215,7 +215,11 @@ async def get_tuketim_ozet():
         "estol": 0,
         "talk": 0,
         "fire": 0,
-        "gaz": 0
+        "gaz": 0,
+        "masura_100": 0,
+        "masura_120": 0,
+        "masura_150": 0,
+        "masura_200": 0
     }
     
     for item in tuketim_list:
@@ -224,6 +228,10 @@ async def get_tuketim_ozet():
         ozet["talk"] += item.get("talk", 0)
         ozet["fire"] += item.get("fire", 0)
         ozet["gaz"] += item.get("gaz", 0)
+        ozet["masura_100"] += item.get("masura_100", 0)
+        ozet["masura_120"] += item.get("masura_120", 0)
+        ozet["masura_150"] += item.get("masura_150", 0)
+        ozet["masura_200"] += item.get("masura_200", 0)
     
     return ozet
 
