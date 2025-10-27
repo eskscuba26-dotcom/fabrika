@@ -441,7 +441,8 @@ async def create_kullanici(input: KullaniciCreate, current_user: dict = Depends(
     return kullanici_obj
 
 @api_router.get("/kullanici", response_model=List[Kullanici])
-async def get_kullanici():
+async def get_kullanici(current_user: dict = Depends(get_current_user)):
+    """Herkes görüntüleyebilir"""
     kullanici_list = await db.kullanici.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     
     for item in kullanici_list:
