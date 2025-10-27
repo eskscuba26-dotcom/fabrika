@@ -257,7 +257,7 @@ const Uretim = () => {
               ))}
               {uretimList.length === 0 && (
                 <tr>
-                  <td colSpan="6" className="text-center py-8 text-slate-500">
+                  <td colSpan={isAdmin() ? "7" : "6"} className="text-center py-8 text-slate-500">
                     Henüz üretim kaydı yok
                   </td>
                 </tr>
