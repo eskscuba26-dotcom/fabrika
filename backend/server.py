@@ -103,6 +103,8 @@ class Uretim(BaseModel):
 class MaliyetItem(BaseModel):
     tarih: str
     model: str
+    adet: int
+    tip: str
     hacim: float
     fire: float
     gaz_payi: float
