@@ -68,6 +68,17 @@ const Kullanici = () => {
     }
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bu kullanıcıyı silmek istediğinizden emin misiniz?")) return;
+    try {
+      await axios.delete(`${API}/kullanici/${id}`);
+      toast.success("Kullanıcı silindi!");
+      fetchData();
+    } catch (error) {
+      toast.error("Silme başarısız");
+    }
+  };
+
   return (
     <div className="space-y-6" data-testid="kullanici-sayfa">
       <div>
