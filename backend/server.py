@@ -609,6 +609,14 @@ async def get_kullanici(current_user: dict = Depends(get_current_user)):
     
     return kullanici_list
 
+@api_router.delete("/kullanici/{kullanici_id}")
+async def delete_kullanici(kullanici_id: str, current_user: dict = Depends(require_admin)):
+    """Kullanıcı sil - Sadece admin"""
+    result = await db.kullanici.delete_one({"id": kullanici_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı")
+    return {"message": "Kullanıcı silindi"}
+
 # Sevkiyat endpoints
 @api_router.post("/sevkiyat", response_model=Sevkiyat)
 async def create_sevkiyat(input: SevkiyatCreate, current_user: dict = Depends(require_admin)):
