@@ -332,8 +332,9 @@ const Tuketim = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-testid="tuketim-tablo">
             <thead>
-              <tr className="border-b-2 border-slate-700">
+              <tr className="border-b-2 border-slate-800">
                 <th className="text-left py-3 px-4 text-slate-300">Tarih</th>
+                <th className="text-left py-3 px-4 text-slate-300">Makine</th>
                 <th className="text-right py-3 px-4 text-slate-300">Petkim</th>
                 <th className="text-right py-3 px-4 text-slate-300">Eştol</th>
                 <th className="text-right py-3 px-4 text-slate-300">Talk</th>
@@ -347,8 +348,9 @@ const Tuketim = () => {
             </thead>
             <tbody>
               {tuketimList.map((item) => (
-                <tr key={item.id} className="border-b border-slate-700/50 hover:bg-slate-700/30">
+                <tr key={item.id} className="border-b border-slate-800/50 hover:bg-slate-900/30">
                   <td className="py-3 px-4 text-white">{item.tarih}</td>
+                  <td className="py-3 px-4 text-white font-medium">{item.makine || '-'}</td>
                   <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.petkim)}</td>
                   <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.estol)}</td>
                   <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.talk)}</td>
