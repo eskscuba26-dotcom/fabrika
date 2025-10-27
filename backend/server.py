@@ -519,6 +519,14 @@ async def get_tuketim_ozet(current_user: dict = Depends(get_current_user)):
     
     return ozet
 
+@api_router.delete("/tuketim/{tuketim_id}")
+async def delete_tuketim(tuketim_id: str, current_user: dict = Depends(require_admin)):
+    """Tüketim sil - Sadece admin"""
+    result = await db.tuketim.delete_one({"id": tuketim_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Tüketim bulunamadı")
+    return {"message": "Tüketim silindi"}
+
 # Üretim endpoints
 @api_router.post("/uretim", response_model=Uretim)
 async def create_uretim(input: UretimCreate, current_user: dict = Depends(require_admin)):
