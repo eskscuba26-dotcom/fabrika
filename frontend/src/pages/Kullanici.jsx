@@ -186,6 +186,13 @@ const Kullanici = () => {
                   <td className="py-3 px-4 text-slate-400 text-xs">
                     {new Date(item.created_at).toLocaleDateString('tr-TR')}
                   </td>
+                  {isAdmin() && (
+                    <td className="text-center py-3 px-4">
+                      <Button onClick={() => handleDelete(item.id)} variant="ghost" size="sm" className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </td>
+                  )}
                 </tr>
               ))}
               {kullaniciList.length === 0 && (
