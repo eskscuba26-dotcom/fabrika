@@ -78,6 +78,7 @@ const Tuketim = () => {
       // Formu temizle
       setFormData({
         tarih: new Date().toISOString().split('T')[0],
+        makine: '',
         petkim: '',
         estol: '',
         talk: '',
