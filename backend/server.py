@@ -210,16 +210,22 @@ class Uretim(BaseModel):
 
 class MaliyetItem(BaseModel):
     tarih: str
+    makine: str
     model: str
+    kalinlik: float
+    en: float
+    metre: float
+    metrekare: float
     adet: int
-    tip: str
-    hacim: float
-    fire: float
-    gaz_payi: float
-    petkim: float
-    estol: float
-    talk: float
-    toplam_hammadde: float
+    masura_model: str
+    petkim_kg: float
+    estol_kg: float
+    talk_kg: float
+    gaz_kg: float
+    fire_kg: float
+    toplam_maliyet: float
+    adet_maliyeti: float
+    metrekare_maliyeti: float
 
 # Routes
 @api_router.get("/")
