@@ -197,7 +197,7 @@ const Kullanici = () => {
               ))}
               {kullaniciList.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="text-center py-8 text-slate-500">
+                  <td colSpan={isAdmin() ? "6" : "5"} className="text-center py-8 text-slate-500">
                     Henüz kullanıcı kaydı yok
                   </td>
                 </tr>
