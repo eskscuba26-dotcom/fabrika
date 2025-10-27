@@ -13,6 +13,7 @@ import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X, Lo
 
 function Sidebar({ isOpen, toggleSidebar }) {
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   const menuItems = [
     { path: "/", icon: Home, label: "Ana Sayfa" },
