@@ -593,6 +593,97 @@ async def get_kullanici(current_user: dict = Depends(get_current_user)):
     
     return kullanici_list
 
+# Sevkiyat endpoints
+@api_router.post("/sevkiyat", response_model=Sevkiyat)
+async def create_sevkiyat(input: SevkiyatCreate, current_user: dict = Depends(require_admin)):
+    """Sevkiyat kaydı ekle - Sadece admin"""
+    sevkiyat_dict = input.model_dump()
+    sevkiyat_obj = Sevkiyat(**sevkiyat_dict)
+    
+    doc = sevkiyat_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.sevkiyat.insert_one(doc)
+    return sevkiyat_obj
+
+@api_router.get("/sevkiyat", response_model=List[Sevkiyat])
+async def get_sevkiyat(current_user: dict = Depends(get_current_user)):
+    """Sevkiyat listesi - Herkes görüntüleyebilir"""
+    sevkiyat_list = await db.sevkiyat.find({}, {"_id": 0}).sort("tarih", -1).to_list(1000)
+    
+    for item in sevkiyat_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    
+    return sevkiyat_list
+
+@api_router.delete("/sevkiyat/{sevkiyat_id}")
+async def delete_sevkiyat(sevkiyat_id: str, current_user: dict = Depends(require_admin)):
+    """Sevkiyat sil - Sadece admin"""
+    result = await db.sevkiyat.delete_one({"id": sevkiyat_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Sevkiyat bulunamadı")
+    return {"message": "Sevkiyat silindi"}
+
+# Kesilmiş Ürün endpoints
+@api_router.post("/kesilen-urun", response_model=KesilenUrun)
+async def create_kesilen_urun(input: KesilenUrunCreate, current_user: dict = Depends(require_admin)):
+    """Kesilmiş ürün hesapla ve kaydet - Sadece admin"""
+    # Hesaplama: Ana malzemeden kaç adet çıkar?
+    # Ana en (cm) / Kesilen en (cm) = Bir sıradan kaç adet
+    # Ana metre (m) * 100 / Kesilen boy (cm) = Kaç sıra
+    
+    ana_en_cm = input.ana_en
+    kesilen_en_cm = input.kesilen_en
+    kesilen_boy_cm = input.kesilen_boy
+    
+    # Bir sıradan kaç adet çıkar
+    enden_adet = int(ana_en_cm / kesilen_en_cm)
+    
+    # Ana malzemenin boyu cm cinsinden
+    ana_boy_cm = input.ana_metre * 100
+    
+    # Boydan kaç sıra çıkar
+    boydan_sira = int(ana_boy_cm / kesilen_boy_cm)
+    
+    # Toplam adet
+    toplam_adet = enden_adet * boydan_sira
+    
+    # Bir bobinden kaç adet (aynı hesaplama)
+    bobinden_adet = toplam_adet
+    
+    kesilen_dict = input.model_dump()
+    kesilen_obj = KesilenUrun(
+        **kesilen_dict,
+        cikan_adet=toplam_adet,
+        bobinden_adet=bobinden_adet
+    )
+    
+    doc = kesilen_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.kesilen_urun.insert_one(doc)
+    return kesilen_obj
+
+@api_router.get("/kesilen-urun", response_model=List[KesilenUrun])
+async def get_kesilen_urun(current_user: dict = Depends(get_current_user)):
+    """Kesilmiş ürün listesi - Herkes görüntüleyebilir"""
+    kesilen_list = await db.kesilen_urun.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    for item in kesilen_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    
+    return kesilen_list
+
+@api_router.delete("/kesilen-urun/{kesilen_id}")
+async def delete_kesilen_urun(kesilen_id: str, current_user: dict = Depends(require_admin)):
+    """Kesilmiş ürün sil - Sadece admin"""
+    result = await db.kesilen_urun.delete_one({"id": kesilen_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Kesilmiş ürün bulunamadı")
+    return {"message": "Kesilmiş ürün silindi"}
+
 # Maliyet endpoint
 @api_router.get("/maliyet", response_model=List[MaliyetItem])
 async def get_maliyet(current_user: dict = Depends(get_current_user)):
