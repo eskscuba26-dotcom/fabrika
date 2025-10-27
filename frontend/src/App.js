@@ -152,6 +152,8 @@ function AppContent() {
             <Route path="/hammadde" element={<Hammadde />} />
             <Route path="/tuketim" element={<Tuketim />} />
             <Route path="/uretim" element={<Uretim />} />
+            <Route path="/sevkiyat" element={<Sevkiyat />} />
+            <Route path="/kesilen-urun" element={<KesilenUrun />} />
             <Route path="/maliyet" element={<Maliyet />} />
             <Route path="/kullanici" element={<Kullanici />} />
           </Routes>
