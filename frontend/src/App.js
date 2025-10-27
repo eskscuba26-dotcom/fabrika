@@ -9,7 +9,9 @@ import Tuketim from "@/pages/Tuketim";
 import Uretim from "@/pages/Uretim";
 import Maliyet from "@/pages/Maliyet";
 import Kullanici from "@/pages/Kullanici";
-import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X, LogOut, Shield } from "lucide-react";
+import Sevkiyat from "@/pages/Sevkiyat";
+import KesilenUrun from "@/pages/KesilenUrun";
+import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X, LogOut, Shield, Truck, Scissors } from "lucide-react";
 
 function Sidebar({ isOpen, toggleSidebar }) {
   const location = useLocation();
