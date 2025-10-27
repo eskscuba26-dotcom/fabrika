@@ -135,7 +135,7 @@ function AppContent() {
           >
             <Menu className="h-6 w-6" />
           </button>
-          <h2 className="text-xl font-bold text-white">Fabrika Stok Sistemi</h2>
+          <h2 className="text-xl font-bold text-white">SAR Ambalaj - Fabrika Takip Sistemi</h2>
           <div className="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center">
             <span className="text-sm font-bold">FS</span>
           </div>
