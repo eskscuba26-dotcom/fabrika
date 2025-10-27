@@ -6,7 +6,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const AnaSayfa = () => {
-  const [hammaddeStok, setHammaddeStok] = useState(null);
+  const [hammaddeStok, setHammaddeStok] = useState([]);
   const [uretimOzet, setUretimOzet] = useState(null);
   const [tuketimOzet, setTuketimOzet] = useState(null);
   const [kullaniciCount, setKullaniciCount] = useState(0);
