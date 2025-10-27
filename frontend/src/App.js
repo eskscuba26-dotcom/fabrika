@@ -43,10 +43,10 @@ function Sidebar({ isOpen, toggleSidebar }) {
         {/* Header */}
         <div className="p-6 border-b border-slate-700 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Package className="h-8 w-8 text-indigo-400" />
+            <img src="/sar-logo.png" alt="SAR Ambalaj" className="h-12 w-12 object-contain" />
             <div>
-              <h1 className="text-lg font-bold text-white">Fabrika Stok</h1>
-              <p className="text-xs text-slate-400">Yönetim Sistemi</p>
+              <h1 className="text-lg font-bold text-white">SAR Ambalaj</h1>
+              <p className="text-xs text-slate-400">Fabrika Takip</p>
             </div>
           </div>
           <button
