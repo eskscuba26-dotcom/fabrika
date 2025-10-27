@@ -12,18 +12,13 @@ const API = `${BACKEND_URL}/api`;
 
 const Hammadde = () => {
   const { isAdmin } = useAuth();
-  const [stok, setStok] = useState(null);
+  const [hammaddeList, setHammaddeList] = useState([]);
   const [loading, setLoading] = useState(false);
   
   const [formData, setFormData] = useState({
-    gaz: '',
-    petkim: '',
-    estol: '',
-    talk: '',
-    masura_100: '',
-    masura_120: '',
-    masura_150: '',
-    masura_200: ''
+    ad: '',
+    miktar: '',
+    birim: 'kg'
   });
 
   useEffect(() => {
