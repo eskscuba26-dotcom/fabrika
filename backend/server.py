@@ -337,7 +337,8 @@ async def create_tuketim(input: TuketimCreate, current_user: dict = Depends(requ
     return tuketim_obj
 
 @api_router.get("/tuketim", response_model=List[Tuketim])
-async def get_tuketim():
+async def get_tuketim(current_user: dict = Depends(get_current_user)):
+    """Herkes görüntüleyebilir"""
     tuketim_list = await db.tuketim.find({}, {"_id": 0}).sort("tarih", -1).to_list(1000)
     
     for item in tuketim_list:
