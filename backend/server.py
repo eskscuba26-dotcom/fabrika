@@ -348,8 +348,8 @@ async def get_tuketim(current_user: dict = Depends(get_current_user)):
     return tuketim_list
 
 @api_router.get("/tuketim/ozet")
-async def get_tuketim_ozet():
-    """Tüm tüketimlerin toplam özeti"""
+async def get_tuketim_ozet(current_user: dict = Depends(get_current_user)):
+    """Tüm tüketimlerin toplam özeti - Herkes görüntüleyebilir"""
     tuketim_list = await db.tuketim.find({}, {"_id": 0}).to_list(1000)
     
     ozet = {
