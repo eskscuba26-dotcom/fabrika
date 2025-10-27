@@ -391,7 +391,8 @@ async def create_uretim(input: UretimCreate, current_user: dict = Depends(requir
     return uretim_obj
 
 @api_router.get("/uretim", response_model=List[Uretim])
-async def get_uretim():
+async def get_uretim(current_user: dict = Depends(get_current_user)):
+    """Herkes görüntüleyebilir"""
     uretim_list = await db.uretim.find({}, {"_id": 0}).sort("tarih", -1).to_list(1000)
     
     for item in uretim_list:
