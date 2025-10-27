@@ -19,7 +19,9 @@ const Hammadde = () => {
   const [formData, setFormData] = useState({
     ad: '',
     miktar: '',
-    birim: 'kg'
+    birim: 'kg',
+    para_birimi: 'TL',
+    birim_fiyat: ''
   });
 
   useEffect(() => {
