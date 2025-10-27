@@ -96,6 +96,20 @@ async def require_admin(current_user: dict = Depends(get_current_user)):
 
 
 # Define Models
+class HammaddeCreate(BaseModel):
+    ad: str
+    miktar: float
+    birim: str = "kg"
+
+class HammaddeItem(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    ad: str
+    miktar: float
+    birim: str = "kg"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 class HammaddeStokCreate(BaseModel):
     gaz: float = 0
     petkim: float = 0
