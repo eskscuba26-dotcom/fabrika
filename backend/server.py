@@ -267,6 +267,38 @@ async def get_all_users(current_user: dict = Depends(require_admin)):
     users = await db.users.find({}, {"_id": 0, "password_hash": 0}).to_list(1000)
     return users
 
+# Hammadde Listesi endpoints (Yeni)
+@api_router.post("/hammadde", response_model=HammaddeItem)
+async def create_hammadde(input: HammaddeCreate, current_user: dict = Depends(require_admin)):
+    """Yeni hammadde ekle - Sadece admin"""
+    hammadde_dict = input.model_dump()
+    hammadde_obj = HammaddeItem(**hammadde_dict)
+    
+    doc = hammadde_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.hammadde_listesi.insert_one(doc)
+    return hammadde_obj
+
+@api_router.get("/hammadde", response_model=List[HammaddeItem])
+async def get_hammadde_list(current_user: dict = Depends(get_current_user)):
+    """Hammadde listesini getir - Herkes görüntüleyebilir"""
+    hammadde_list = await db.hammadde_listesi.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    for item in hammadde_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    
+    return hammadde_list
+
+@api_router.delete("/hammadde/{hammadde_id}")
+async def delete_hammadde(hammadde_id: str, current_user: dict = Depends(require_admin)):
+    """Hammadde sil - Sadece admin"""
+    result = await db.hammadde_listesi.delete_one({"id": hammadde_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Hammadde bulunamadı")
+    return {"message": "Hammadde silindi"}
+
 # Hammadde Stok endpoints
 @api_router.get("/hammadde-stok", response_model=HammaddeStok)
 async def get_hammadde_stok(current_user: dict = Depends(get_current_user)):
