@@ -80,6 +80,22 @@ class Tuketim(BaseModel):
     masura_200: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+class KullaniciCreate(BaseModel):
+    ad_soyad: str
+    telefon: str
+    email: str = ""
+    pozisyon: str = ""
+
+class Kullanici(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    ad_soyad: str
+    telefon: str
+    email: str = ""
+    pozisyon: str = ""
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 class UretimCreate(BaseModel):
     tarih: str  # YYYY-MM-DD format
     model: str
