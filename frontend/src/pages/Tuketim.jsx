@@ -364,7 +364,7 @@ const Tuketim = () => {
               ))}
               {tuketimList.length === 0 && (
                 <tr>
-                  <td colSpan="10" className="text-center py-8 text-slate-500">
+                  <td colSpan="11" className="text-center py-8 text-slate-500">
                     Henüz tüketim kaydı yok
                   </td>
                 </tr>
