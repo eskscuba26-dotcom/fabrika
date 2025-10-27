@@ -379,7 +379,8 @@ async def get_tuketim_ozet(current_user: dict = Depends(get_current_user)):
 
 # Üretim endpoints
 @api_router.post("/uretim", response_model=Uretim)
-async def create_uretim(input: UretimCreate):
+async def create_uretim(input: UretimCreate, current_user: dict = Depends(require_admin)):
+    """Üretim kaydı ekle - Sadece admin"""
     uretim_dict = input.model_dump()
     uretim_obj = Uretim(**uretim_dict)
     
