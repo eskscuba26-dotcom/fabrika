@@ -3,7 +3,8 @@ import axios from "axios";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Package } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Package, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -28,20 +29,8 @@ const Hammadde = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API}/hammadde-stok`);
-      setStok(response.data);
-      
-      // Formu mevcut stokla doldur
-      setFormData({
-        gaz: response.data.gaz || '',
-        petkim: response.data.petkim || '',
-        estol: response.data.estol || '',
-        talk: response.data.talk || '',
-        masura_100: response.data.masura_100 || '',
-        masura_120: response.data.masura_120 || '',
-        masura_150: response.data.masura_150 || '',
-        masura_200: response.data.masura_200 || ''
-      });
+      const response = await axios.get(`${API}/hammadde`);
+      setHammaddeList(response.data);
     } catch (error) {
       console.error("Veri yükleme hatası:", error);
       toast.error("Veriler yüklenemedi");
@@ -53,27 +42,49 @@ const Hammadde = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
+    if (!formData.ad || !formData.miktar) {
+      toast.error("Ad ve Miktar alanları zorunludur");
+      return;
+    }
+    
     try {
       setLoading(true);
       const payload = {
-        gaz: parseFloat(formData.gaz) || 0,
-        petkim: parseFloat(formData.petkim) || 0,
-        estol: parseFloat(formData.estol) || 0,
-        talk: parseFloat(formData.talk) || 0,
-        masura_100: parseInt(formData.masura_100) || 0,
-        masura_120: parseInt(formData.masura_120) || 0,
-        masura_150: parseInt(formData.masura_150) || 0,
-        masura_200: parseInt(formData.masura_200) || 0
+        ad: formData.ad,
+        miktar: parseFloat(formData.miktar),
+        birim: formData.birim
       };
       
-      await axios.put(`${API}/hammadde-stok/set`, payload);
-      toast.success("Hammadde stokları güncellendi!");
+      await axios.post(`${API}/hammadde`, payload);
+      toast.success("Hammadde eklendi!");
+      
+      setFormData({
+        ad: '',
+        miktar: '',
+        birim: 'kg'
+      });
+      
       fetchData();
     } catch (error) {
       console.error("Kaydetme hatası:", error);
       toast.error("Kaydetme başarısız");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bu hammaddeyi silmek istediğinizden emin misiniz?")) {
+      return;
+    }
+
+    try {
+      await axios.delete(`${API}/hammadde/${id}`);
+      toast.success("Hammadde silindi!");
+      fetchData();
+    } catch (error) {
+      console.error("Silme hatası:", error);
+      toast.error("Silme başarısız");
     }
   };
 
@@ -84,155 +95,133 @@ const Hammadde = () => {
     }).format(num || 0);
   };
 
-  const formatInteger = (num) => {
-    return new Intl.NumberFormat('tr-TR').format(num || 0);
-  };
-
   return (
     <div className="space-y-6" data-testid="hammadde-sayfa">
       <div>
-        <h1 className="text-3xl font-bold text-white mb-2">Hammadde Stok Yönetimi</h1>
-        <p className="text-slate-400">Hammadde stoklarını görüntüleyin ve güncelleyin</p>
+        <h1 className="text-3xl font-bold text-white mb-2">Hammadde</h1>
+        <p className="text-slate-400">Hammadde listesini görüntüleyin ve yönetin</p>
       </div>
 
-      {/* Mevcut Stok Durumu */}
-      <div className="bg-black border border-slate-800 rounded-xl p-6">
-        <h2 className="text-xl font-bold text-white mb-4">Mevcut Stok Durumu</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { key: 'gaz', label: 'GAZ', color: 'blue' },
-            { key: 'petkim', label: 'PETKİM', color: 'purple' },
-            { key: 'estol', label: 'EŞTOL', color: 'cyan' },
-            { key: 'talk', label: 'TALK', color: 'indigo' },
-            { key: 'masura_100', label: 'MASURA 100', color: 'red', isInt: true },
-            { key: 'masura_120', label: 'MASURA 120', color: 'violet', isInt: true },
-            { key: 'masura_150', label: 'MASURA 150', color: 'fuchsia', isInt: true },
-            { key: 'masura_200', label: 'MASURA 200', color: 'pink', isInt: true }
-          ].map((item) => (
-            <div
-              key={item.key}
-              className={`bg-${item.color}-600/20 border border-${item.color}-600/30 rounded-lg p-4`}
-            >
-              <p className="text-sm text-slate-400 mb-1">{item.label}</p>
-              <p className="text-2xl font-bold text-white">
-                {item.isInt ? formatInteger(stok?.[item.key]) : formatNumber(stok?.[item.key])}
-              </p>
-              <p className="text-xs text-slate-500 mt-1">{item.isInt ? 'adet' : 'kg'}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Stok Güncelleme Formu - Sadece Admin */}
+      {/* Yeni Hammadde Ekle - Sadece Admin */}
       {isAdmin() && (
         <div className="bg-black border border-slate-800 rounded-xl p-6">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <Package className="h-5 w-5 text-indigo-400" />
-            Stok Güncelle
+            <Plus className="h-5 w-5 text-green-400" />
+            Yeni Hammadde Ekle
           </h2>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <Label htmlFor="gaz" className="text-slate-300">Gaz (kg)</Label>
-              <Input
-                id="gaz"
-                type="number"
-                step="0.01"
-                value={formData.gaz}
-                onChange={(e) => setFormData({...formData, gaz: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-                data-testid="gaz-input"
-              />
-            </div>
-            <div>
-              <Label htmlFor="petkim" className="text-slate-300">Petkim (kg)</Label>
-              <Input
-                id="petkim"
-                type="number"
-                step="0.01"
-                value={formData.petkim}
-                onChange={(e) => setFormData({...formData, petkim: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-            <div>
-              <Label htmlFor="estol" className="text-slate-300">Eştol (kg)</Label>
-              <Input
-                id="estol"
-                type="number"
-                step="0.01"
-                value={formData.estol}
-                onChange={(e) => setFormData({...formData, estol: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-            <div>
-              <Label htmlFor="talk" className="text-slate-300">Talk (kg)</Label>
-              <Input
-                id="talk"
-                type="number"
-                step="0.01"
-                value={formData.talk}
-                onChange={(e) => setFormData({...formData, talk: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <Label htmlFor="ad" className="text-slate-300">Hammadde Adı *</Label>
+                <Input
+                  id="ad"
+                  type="text"
+                  value={formData.ad}
+                  onChange={(e) => setFormData({...formData, ad: e.target.value})}
+                  placeholder="Örn: GAZ, PETKİM, MASURA 100"
+                  required
+                  className="bg-slate-950 border-slate-800 text-white"
+                  data-testid="ad-input"
+                />
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <Label htmlFor="masura_100" className="text-slate-300">Masura 100 (adet)</Label>
-              <Input
-                id="masura_100"
-                type="number"
-                value={formData.masura_100}
-                onChange={(e) => setFormData({...formData, masura_100: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-            <div>
-              <Label htmlFor="masura_120" className="text-slate-300">Masura 120 (adet)</Label>
-              <Input
-                id="masura_120"
-                type="number"
-                value={formData.masura_120}
-                onChange={(e) => setFormData({...formData, masura_120: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-            <div>
-              <Label htmlFor="masura_150" className="text-slate-300">Masura 150 (adet)</Label>
-              <Input
-                id="masura_150"
-                type="number"
-                value={formData.masura_150}
-                onChange={(e) => setFormData({...formData, masura_150: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-            <div>
-              <Label htmlFor="masura_200" className="text-slate-300">Masura 200 (adet)</Label>
-              <Input
-                id="masura_200"
-                type="number"
-                value={formData.masura_200}
-                onChange={(e) => setFormData({...formData, masura_200: e.target.value})}
-                className="bg-slate-950 border-slate-800 text-white"
-              />
-            </div>
-          </div>
+              <div>
+                <Label htmlFor="miktar" className="text-slate-300">Miktar *</Label>
+                <Input
+                  id="miktar"
+                  type="number"
+                  step="0.01"
+                  value={formData.miktar}
+                  onChange={(e) => setFormData({...formData, miktar: e.target.value})}
+                  placeholder="0"
+                  required
+                  className="bg-slate-950 border-slate-800 text-white"
+                  data-testid="miktar-input"
+                />
+              </div>
 
-          <Button 
-            type="submit" 
-            disabled={loading}
-            className="w-full md:w-auto bg-indigo-600 hover:bg-indigo-700"
-            data-testid="submit-hammadde-btn"
-          >
-            {loading ? "Kaydediliyor..." : "Stokları Güncelle"}
-          </Button>
-        </form>
-      </div>
+              <div>
+                <Label htmlFor="birim" className="text-slate-300">Birim</Label>
+                <Select 
+                  value={formData.birim} 
+                  onValueChange={(value) => setFormData({...formData, birim: value})}
+                >
+                  <SelectTrigger className="bg-slate-950 border-slate-800 text-white" data-testid="birim-select">
+                    <SelectValue placeholder="Birim seçin" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-slate-900 border-slate-800 text-white">
+                    <SelectItem value="kg">kg</SelectItem>
+                    <SelectItem value="adet">adet</SelectItem>
+                    <SelectItem value="litre">litre</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <Button 
+              type="submit" 
+              disabled={loading}
+              className="w-full md:w-auto bg-green-600 hover:bg-green-700"
+              data-testid="submit-hammadde-btn"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              {loading ? "Ekleniyor..." : "Hammadde Ekle"}
+            </Button>
+          </form>
+        </div>
       )}
+
+      {/* Hammadde Listesi */}
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <Package className="h-5 w-5 text-indigo-400" />
+          Hammadde Listesi
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm" data-testid="hammadde-tablo">
+            <thead>
+              <tr className="border-b-2 border-slate-800">
+                <th className="text-left py-3 px-4 text-slate-300">Hammadde Adı</th>
+                <th className="text-right py-3 px-4 text-slate-300">Miktar</th>
+                <th className="text-left py-3 px-4 text-slate-300">Birim</th>
+                <th className="text-left py-3 px-4 text-slate-300">Eklenme Tarihi</th>
+                {isAdmin() && <th className="text-center py-3 px-4 text-slate-300">İşlem</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {hammaddeList.map((item) => (
+                <tr key={item.id} className="border-b border-slate-800/50 hover:bg-slate-900/30">
+                  <td className="py-3 px-4 text-white font-medium">{item.ad}</td>
+                  <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.miktar)}</td>
+                  <td className="py-3 px-4 text-slate-300">{item.birim}</td>
+                  <td className="py-3 px-4 text-slate-400 text-xs">
+                    {new Date(item.created_at).toLocaleDateString('tr-TR')}
+                  </td>
+                  {isAdmin() && (
+                    <td className="text-center py-3 px-4">
+                      <Button
+                        onClick={() => handleDelete(item.id)}
+                        variant="ghost"
+                        size="sm"
+                        className="text-red-400 hover:text-red-300 hover:bg-red-900/20"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+              {hammaddeList.length === 0 && (
+                <tr>
+                  <td colSpan={isAdmin() ? "5" : "4"} className="text-center py-8 text-slate-500">
+                    Henüz hammadde eklenmemiş
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 };
