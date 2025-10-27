@@ -136,6 +136,7 @@ class HammaddeStok(BaseModel):
 
 class TuketimCreate(BaseModel):
     tarih: str  # YYYY-MM-DD format
+    makine: str  # Makine adı
     petkim: float
     estol: float
     talk: float
@@ -151,6 +152,7 @@ class Tuketim(BaseModel):
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     tarih: str
+    makine: str
     petkim: float
     estol: float
     talk: float
