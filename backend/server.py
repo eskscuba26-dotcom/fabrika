@@ -200,7 +200,7 @@ class MaliyetItem(BaseModel):
 # Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Fabrika Stok Sistemi"}
+    return {"message": "SAR Ambalaj - Fabrika Takip Sistemi"}
 
 # Authentication Routes
 @api_router.post("/auth/login", response_model=Token)
