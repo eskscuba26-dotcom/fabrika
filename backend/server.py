@@ -274,7 +274,8 @@ async def get_hammadde_stok(current_user: dict = Depends(get_current_user)):
     return stok
 
 @api_router.post("/hammadde-stok", response_model=HammaddeStok)
-async def update_hammadde_stok(input: HammaddeStokCreate):
+async def update_hammadde_stok(input: HammaddeStokCreate, current_user: dict = Depends(require_admin)):
+    """Hammadde stoklarını güncelle (ekle/azalt) - Sadece admin"""
     """Hammadde stoklarını güncelle (ekle/azalt)"""
     # Mevcut stoku al
     current_stok = await db.hammadde_stok.find_one({}, {"_id": 0})
