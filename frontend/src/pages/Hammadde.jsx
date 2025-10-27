@@ -128,12 +128,13 @@ const Hammadde = () => {
         </div>
       </div>
 
-      {/* Stok Güncelleme Formu */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
-        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <Package className="h-5 w-5 text-indigo-400" />
-          Stok Güncelle
-        </h2>
+      {/* Stok Güncelleme Formu - Sadece Admin */}
+      {isAdmin() && (
+        <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <Package className="h-5 w-5 text-indigo-400" />
+            Stok Güncelle
+          </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
