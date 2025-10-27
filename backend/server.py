@@ -28,6 +28,30 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
+class HammaddeStokCreate(BaseModel):
+    gaz: float = 0
+    petkim: float = 0
+    estol: float = 0
+    talk: float = 0
+    masura_100: int = 0
+    masura_120: int = 0
+    masura_150: int = 0
+    masura_200: int = 0
+
+class HammaddeStok(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    gaz: float = 0
+    petkim: float = 0
+    estol: float = 0
+    talk: float = 0
+    masura_100: int = 0
+    masura_120: int = 0
+    masura_150: int = 0
+    masura_200: int = 0
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
 class TuketimCreate(BaseModel):
     tarih: str  # YYYY-MM-DD format
     petkim: float
@@ -35,6 +59,10 @@ class TuketimCreate(BaseModel):
     talk: float
     fire: float
     gaz: float
+    masura_100: int = 0
+    masura_120: int = 0
+    masura_150: int = 0
+    masura_200: int = 0
 
 class Tuketim(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -46,6 +74,10 @@ class Tuketim(BaseModel):
     talk: float
     fire: float
     gaz: float
+    masura_100: int = 0
+    masura_120: int = 0
+    masura_150: int = 0
+    masura_200: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UretimCreate(BaseModel):
