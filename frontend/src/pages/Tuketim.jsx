@@ -99,8 +99,8 @@ const Tuketim = () => {
 
   const formatNumber = (num) => {
     return new Intl.NumberFormat('tr-TR', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
     }).format(num || 0);
   };
 
