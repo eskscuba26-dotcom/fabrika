@@ -173,6 +173,7 @@ const Kullanici = () => {
                 <th className="text-left py-3 px-4 text-slate-300">E-posta</th>
                 <th className="text-left py-3 px-4 text-slate-300">Pozisyon</th>
                 <th className="text-left py-3 px-4 text-slate-300">Kayıt Tarihi</th>
+                {isAdmin() && <th className="text-center py-3 px-4 text-slate-300">İşlem</th>}
               </tr>
             </thead>
             <tbody>
