@@ -453,7 +453,8 @@ async def get_kullanici(current_user: dict = Depends(get_current_user)):
 
 # Maliyet endpoint
 @api_router.get("/maliyet", response_model=List[MaliyetItem])
-async def get_maliyet():
+async def get_maliyet(current_user: dict = Depends(get_current_user)):
+    """Maliyet hesaplama - Herkes görüntüleyebilir"""
     """
     Maliyet hesaplama:
     1. Günün tüm makinelerinin tüketimlerini topla
