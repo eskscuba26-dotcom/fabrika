@@ -20,7 +20,7 @@ const AnaSayfa = () => {
     try {
       setLoading(true);
       const [hammaddeRes, uretimRes, tuketimRes, kullaniciRes] = await Promise.all([
-        axios.get(`${API}/hammadde-stok`),
+        axios.get(`${API}/hammadde`),
         axios.get(`${API}/uretim/ozet`),
         axios.get(`${API}/tuketim/ozet`),
         axios.get(`${API}/kullanici`)
