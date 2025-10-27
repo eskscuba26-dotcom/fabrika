@@ -327,6 +327,20 @@ const Tuketim = () => {
                   <td className="text-right py-3 px-4 text-indigo-400">{formatNumber(item.talk)}</td>
                   <td className="text-right py-3 px-4 text-slate-300">{formatNumber(item.fire)}</td>
                   <td className="text-right py-3 px-4 text-blue-400">{formatNumber(item.gaz)}</td>
+                  {isAdmin() && (
+                    <td className="text-center py-3 px-4">
+                      <div className="flex items-center justify-center gap-2">
+                        <Button
+                          onClick={() => handleDelete(item.id)}
+                          variant="ghost"
+                          size="sm"
+                          className="text-red-400 hover:text-red-300 hover:bg-red-900/20"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </td>
+                  )}
                 </tr>
               ))}
               {tuketimList.length === 0 && (
