@@ -325,7 +325,8 @@ async def set_hammadde_stok(input: HammaddeStokCreate, current_user: dict = Depe
 
 # Tüketim endpoints
 @api_router.post("/tuketim", response_model=Tuketim)
-async def create_tuketim(input: TuketimCreate):
+async def create_tuketim(input: TuketimCreate, current_user: dict = Depends(require_admin)):
+    """Tüketim kaydı ekle - Sadece admin"""
     tuketim_dict = input.model_dump()
     tuketim_obj = Tuketim(**tuketim_dict)
     
