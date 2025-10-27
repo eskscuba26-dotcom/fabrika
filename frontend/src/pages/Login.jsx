@@ -99,7 +99,7 @@ const Login = () => {
         </div>
 
         <p className="text-center text-slate-500 text-sm mt-6">
-          © 2025 Fabrika Stok Sistemi
+          © 2025 SAR Ambalaj - Fabrika Takip Sistemi
         </p>
       </div>
     </div>
