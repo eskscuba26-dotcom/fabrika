@@ -402,7 +402,8 @@ async def get_uretim(current_user: dict = Depends(get_current_user)):
     return uretim_list
 
 @api_router.get("/uretim/ozet")
-async def get_uretim_ozet():
+async def get_uretim_ozet(current_user: dict = Depends(get_current_user)):
+    """Üretim özetini getir - Herkes görüntüleyebilir"""
     """Üretim özetini getir"""
     uretim_list = await db.uretim.find({}, {"_id": 0}).to_list(1000)
     
