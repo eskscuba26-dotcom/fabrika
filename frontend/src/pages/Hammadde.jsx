@@ -54,7 +54,9 @@ const Hammadde = () => {
       const payload = {
         ad: formData.ad,
         miktar: parseFloat(formData.miktar),
-        birim: formData.birim
+        birim: formData.birim,
+        para_birimi: formData.para_birimi,
+        birim_fiyat: parseFloat(formData.birim_fiyat) || 0
       };
       
       await axios.post(`${API}/hammadde`, payload);
