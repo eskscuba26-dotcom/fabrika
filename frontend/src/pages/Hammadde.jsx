@@ -220,7 +220,9 @@ const Hammadde = () => {
                 <th className="text-left py-3 px-4 text-slate-300">Hammadde Adı</th>
                 <th className="text-right py-3 px-4 text-slate-300">Miktar</th>
                 <th className="text-left py-3 px-4 text-slate-300">Birim</th>
-                <th className="text-left py-3 px-4 text-slate-300">Eklenme Tarihi</th>
+                <th className="text-right py-3 px-4 text-slate-300">Birim Fiyat</th>
+                <th className="text-left py-3 px-4 text-slate-300">Para Birimi</th>
+                <th className="text-left py-3 px-4 text-slate-300">Tarih</th>
                 {isAdmin() && <th className="text-center py-3 px-4 text-slate-300">İşlem</th>}
               </tr>
             </thead>
