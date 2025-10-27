@@ -300,6 +300,28 @@ async def get_uretim_ozet():
         "kesilmis_stok": kesilmis_stok
     }
 
+# Kullanıcı endpoints
+@api_router.post("/kullanici", response_model=Kullanici)
+async def create_kullanici(input: KullaniciCreate):
+    kullanici_dict = input.model_dump()
+    kullanici_obj = Kullanici(**kullanici_dict)
+    
+    doc = kullanici_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.kullanici.insert_one(doc)
+    return kullanici_obj
+
+@api_router.get("/kullanici", response_model=List[Kullanici])
+async def get_kullanici():
+    kullanici_list = await db.kullanici.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    for item in kullanici_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    
+    return kullanici_list
+
 # Maliyet endpoint
 @api_router.get("/maliyet", response_model=List[MaliyetItem])
 async def get_maliyet():
