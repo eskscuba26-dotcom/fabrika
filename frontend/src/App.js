@@ -82,10 +82,23 @@ function Sidebar({ isOpen, toggleSidebar }) {
         </nav>
 
         {/* Footer */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-700">
-          <div className="text-xs text-slate-500 text-center">
-            © 2025 Fabrika Stok
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-700 space-y-2">
+          <div className="flex items-center gap-2 px-2">
+            <Shield className={`h-4 w-4 ${user?.role === 'admin' ? 'text-green-400' : 'text-blue-400'}`} />
+            <div className="flex-1">
+              <p className="text-xs text-white font-medium">{user?.username}</p>
+              <p className={`text-[10px] ${user?.role === 'admin' ? 'text-green-400' : 'text-blue-400'}`}>
+                {user?.role === 'admin' ? 'Admin' : 'Görüntüleyici'}
+              </p>
+            </div>
           </div>
+          <button
+            onClick={logout}
+            className="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-red-900/30 hover:text-red-400 transition-all"
+          >
+            <LogOut className="h-4 w-4" />
+            Çıkış Yap
+          </button>
         </div>
       </div>
     </>
