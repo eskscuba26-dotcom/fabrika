@@ -100,6 +100,7 @@ class HammaddeCreate(BaseModel):
     ad: str
     miktar: float
     birim: str = "kg"
+    birim_fiyat: float = 0  # TL/kg veya TL/adet
 
 class HammaddeItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -108,6 +109,7 @@ class HammaddeItem(BaseModel):
     ad: str
     miktar: float
     birim: str = "kg"
+    birim_fiyat: float = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class HammaddeStokCreate(BaseModel):
