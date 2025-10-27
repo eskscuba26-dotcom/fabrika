@@ -145,7 +145,7 @@ const Hammadde = () => {
                 step="0.01"
                 value={formData.gaz}
                 onChange={(e) => setFormData({...formData, gaz: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="gaz-input"
               />
             </div>
@@ -157,7 +157,7 @@ const Hammadde = () => {
                 step="0.01"
                 value={formData.petkim}
                 onChange={(e) => setFormData({...formData, petkim: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
             <div>
@@ -168,7 +168,7 @@ const Hammadde = () => {
                 step="0.01"
                 value={formData.estol}
                 onChange={(e) => setFormData({...formData, estol: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
             <div>
@@ -179,7 +179,7 @@ const Hammadde = () => {
                 step="0.01"
                 value={formData.talk}
                 onChange={(e) => setFormData({...formData, talk: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
           </div>
@@ -192,7 +192,7 @@ const Hammadde = () => {
                 type="number"
                 value={formData.masura_100}
                 onChange={(e) => setFormData({...formData, masura_100: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
             <div>
@@ -202,7 +202,7 @@ const Hammadde = () => {
                 type="number"
                 value={formData.masura_120}
                 onChange={(e) => setFormData({...formData, masura_120: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
             <div>
@@ -212,7 +212,7 @@ const Hammadde = () => {
                 type="number"
                 value={formData.masura_150}
                 onChange={(e) => setFormData({...formData, masura_150: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
             <div>
@@ -222,7 +222,7 @@ const Hammadde = () => {
                 type="number"
                 value={formData.masura_200}
                 onChange={(e) => setFormData({...formData, masura_200: e.target.value})}
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
               />
             </div>
           </div>

@@ -56,7 +56,7 @@ const Maliyet = () => {
         </div>
       </div>
 
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <div className="mb-4">
           <p className="text-sm text-slate-400">
             Gaz tüketimi, günlük üretim hacim oranına göre her modele otomatik olarak paylaştırılmaktadır.

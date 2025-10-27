@@ -76,7 +76,7 @@ const Kullanici = () => {
       </div>
 
       {/* Kullanıcı Ekleme Formu */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
           <Users className="h-5 w-5 text-pink-400" />
           Yeni Kullanıcı Ekle
@@ -92,7 +92,7 @@ const Kullanici = () => {
                 onChange={(e) => setFormData({...formData, ad_soyad: e.target.value})}
                 placeholder="Örn: Ahmet Yılmaz"
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="ad-soyad-input"
               />
             </div>
@@ -105,7 +105,7 @@ const Kullanici = () => {
                 onChange={(e) => setFormData({...formData, telefon: e.target.value})}
                 placeholder="Örn: 0555 123 45 67"
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="telefon-input"
               />
             </div>
@@ -120,7 +120,7 @@ const Kullanici = () => {
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
                 placeholder="Örn: ahmet@fabrika.com"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="email-input"
               />
             </div>
@@ -132,7 +132,7 @@ const Kullanici = () => {
                 value={formData.pozisyon}
                 onChange={(e) => setFormData({...formData, pozisyon: e.target.value})}
                 placeholder="Örn: Üretim Sorumlusu"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="pozisyon-input"
               />
             </div>
@@ -151,7 +151,7 @@ const Kullanici = () => {
       </div>
 
       {/* Kullanıcı Listesi */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-4">Kayıtlı Kullanıcılar</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-testid="kullanici-tablo">

@@ -58,7 +58,7 @@ const Login = () => {
                 onChange={(e) => setFormData({...formData, username: e.target.value})}
                 placeholder="admin"
                 required
-                className="bg-slate-900 border-slate-700 text-white h-12"
+                className="bg-slate-950 border-slate-800 text-white h-12"
                 data-testid="username-input"
               />
             </div>
@@ -75,7 +75,7 @@ const Login = () => {
                 onChange={(e) => setFormData({...formData, password: e.target.value})}
                 placeholder="••••••••"
                 required
-                className="bg-slate-900 border-slate-700 text-white h-12"
+                className="bg-slate-950 border-slate-800 text-white h-12"
                 data-testid="password-input"
               />
             </div>

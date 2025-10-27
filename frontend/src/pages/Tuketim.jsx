@@ -152,7 +152,7 @@ const Tuketim = () => {
       )}
 
       {/* Tüketim Formu */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -166,7 +166,7 @@ const Tuketim = () => {
                 value={formData.tarih}
                 onChange={(e) => setFormData({...formData, tarih: e.target.value})}
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="tarih-input"
               />
             </div>
@@ -182,7 +182,7 @@ const Tuketim = () => {
                 value={formData.petkim}
                 onChange={(e) => setFormData({...formData, petkim: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="petkim-input"
               />
             </div>
@@ -195,7 +195,7 @@ const Tuketim = () => {
                 value={formData.estol}
                 onChange={(e) => setFormData({...formData, estol: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="estol-input"
               />
             </div>
@@ -208,7 +208,7 @@ const Tuketim = () => {
                 value={formData.talk}
                 onChange={(e) => setFormData({...formData, talk: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="talk-input"
               />
             </div>
@@ -221,7 +221,7 @@ const Tuketim = () => {
                 value={formData.fire}
                 onChange={(e) => setFormData({...formData, fire: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="fire-input"
               />
             </div>
@@ -234,7 +234,7 @@ const Tuketim = () => {
                 value={formData.gaz}
                 onChange={(e) => setFormData({...formData, gaz: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="gaz-input"
               />
             </div>
@@ -249,7 +249,7 @@ const Tuketim = () => {
                 value={formData.masura_100}
                 onChange={(e) => setFormData({...formData, masura_100: e.target.value})}
                 placeholder="0"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="masura-100-input"
               />
             </div>
@@ -261,7 +261,7 @@ const Tuketim = () => {
                 value={formData.masura_120}
                 onChange={(e) => setFormData({...formData, masura_120: e.target.value})}
                 placeholder="0"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="masura-120-input"
               />
             </div>
@@ -273,7 +273,7 @@ const Tuketim = () => {
                 value={formData.masura_150}
                 onChange={(e) => setFormData({...formData, masura_150: e.target.value})}
                 placeholder="0"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="masura-150-input"
               />
             </div>
@@ -285,7 +285,7 @@ const Tuketim = () => {
                 value={formData.masura_200}
                 onChange={(e) => setFormData({...formData, masura_200: e.target.value})}
                 placeholder="0"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="masura-200-input"
               />
             </div>
@@ -304,7 +304,7 @@ const Tuketim = () => {
       </div>
 
       {/* Tüketim Listesi */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-4">Tüketim Geçmişi</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-testid="tuketim-tablo">

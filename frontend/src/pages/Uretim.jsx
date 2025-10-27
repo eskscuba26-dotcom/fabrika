@@ -96,7 +96,7 @@ const Uretim = () => {
       </div>
 
       {/* Üretim Formu */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
@@ -110,7 +110,7 @@ const Uretim = () => {
                 value={formData.tarih}
                 onChange={(e) => setFormData({...formData, tarih: e.target.value})}
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="uretim-tarih-input"
               />
             </div>
@@ -124,7 +124,7 @@ const Uretim = () => {
                 onChange={(e) => setFormData({...formData, model: e.target.value})}
                 placeholder="Örn: Model-A"
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="model-input"
               />
             </div>
@@ -138,7 +138,7 @@ const Uretim = () => {
                 onChange={(e) => setFormData({...formData, adet: e.target.value})}
                 placeholder="0"
                 required
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="adet-input"
               />
             </div>
@@ -151,10 +151,10 @@ const Uretim = () => {
                 value={formData.tip} 
                 onValueChange={(value) => setFormData({...formData, tip: value})}
               >
-                <SelectTrigger className="bg-slate-900 border-slate-700 text-white" data-testid="tip-select">
+                <SelectTrigger className="bg-slate-950 border-slate-800 text-white" data-testid="tip-select">
                   <SelectValue placeholder="Tip seçin" />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-900 border-slate-700 text-white">
+                <SelectContent className="bg-slate-950 border-slate-800 text-white">
                   <SelectItem value="normal">Normal</SelectItem>
                   <SelectItem value="kesilmis">Kesilmiş</SelectItem>
                 </SelectContent>
@@ -170,7 +170,7 @@ const Uretim = () => {
                 value={formData.fire}
                 onChange={(e) => setFormData({...formData, fire: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="uretim-fire-input"
               />
             </div>
@@ -184,7 +184,7 @@ const Uretim = () => {
                 value={formData.hacim}
                 onChange={(e) => setFormData({...formData, hacim: e.target.value})}
                 placeholder="0.00"
-                className="bg-slate-900 border-slate-700 text-white"
+                className="bg-slate-950 border-slate-800 text-white"
                 data-testid="hacim-input"
               />
             </div>
@@ -203,7 +203,7 @@ const Uretim = () => {
       </div>
 
       {/* Üretim Listesi */}
-      <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+      <div className="bg-black border border-slate-800 rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-4">Üretim Geçmişi</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-testid="uretim-tablo">
