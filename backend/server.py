@@ -184,22 +184,28 @@ class Kullanici(BaseModel):
 
 class UretimCreate(BaseModel):
     tarih: str  # YYYY-MM-DD format
+    makine: str
     model: str
+    kalinlik: float = 0  # mm
+    en: float = 0  # cm
+    metre: float = 0  # m
+    metrekare: float = 0  # m²
     adet: int
-    tip: str = "normal"  # "normal" veya "kesilmis"
-    fire: float = 0  # kg
-    hacim: float = 0  # m³
+    masura_model: str = ""  # "100", "120", "150", "200"
 
 class Uretim(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     tarih: str
+    makine: str
     model: str
+    kalinlik: float = 0
+    en: float = 0
+    metre: float = 0
+    metrekare: float = 0
     adet: int
-    tip: str = "normal"
-    fire: float = 0
-    hacim: float = 0
+    masura_model: str = ""
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class MaliyetItem(BaseModel):
