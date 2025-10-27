@@ -83,8 +83,10 @@ class Tuketim(BaseModel):
 class UretimCreate(BaseModel):
     tarih: str  # YYYY-MM-DD format
     model: str
-    hacim: float  # m³
-    fire: float  # kg
+    adet: int
+    tip: str = "normal"  # "normal" veya "kesilmis"
+    fire: float = 0  # kg
+    hacim: float = 0  # m³
 
 class Uretim(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -92,8 +94,10 @@ class Uretim(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     tarih: str
     model: str
-    hacim: float
-    fire: float
+    adet: int
+    tip: str = "normal"
+    fire: float = 0
+    hacim: float = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class MaliyetItem(BaseModel):
