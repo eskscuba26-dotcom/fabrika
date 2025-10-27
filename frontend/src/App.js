@@ -19,9 +19,11 @@ function Sidebar({ isOpen, toggleSidebar }) {
 
   const menuItems = [
     { path: "/", icon: Home, label: "Ana Sayfa" },
-    { path: "/hammadde", icon: Package, label: "Hammadde Stok" },
+    { path: "/hammadde", icon: Package, label: "Hammadde" },
     { path: "/tuketim", icon: ShoppingCart, label: "Tüketim" },
     { path: "/uretim", icon: TrendingUp, label: "Üretim" },
+    { path: "/sevkiyat", icon: Truck, label: "Sevkiyat" },
+    { path: "/kesilen-urun", icon: Scissors, label: "Kesilmiş Ürün" },
     { path: "/maliyet", icon: DollarSign, label: "Maliyet" },
     { path: "/kullanici", icon: Users, label: "Kullanıcı Kayıtları" },
   ];
