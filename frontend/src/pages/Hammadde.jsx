@@ -253,7 +253,7 @@ const Hammadde = () => {
               ))}
               {hammaddeList.length === 0 && (
                 <tr>
-                  <td colSpan={isAdmin() ? "5" : "4"} className="text-center py-8 text-slate-500">
+                  <td colSpan={isAdmin() ? "7" : "6"} className="text-center py-8 text-slate-500">
                     Henüz hammadde eklenmemiş
                   </td>
                 </tr>
