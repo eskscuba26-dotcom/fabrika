@@ -116,7 +116,7 @@ const Hammadde = () => {
             Yeni Hammadde Ekle
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               <div>
                 <Label htmlFor="ad" className="text-slate-300">Hammadde Adı *</Label>
                 <Input
@@ -124,7 +124,7 @@ const Hammadde = () => {
                   type="text"
                   value={formData.ad}
                   onChange={(e) => setFormData({...formData, ad: e.target.value})}
-                  placeholder="Örn: GAZ, PETKİM, MASURA 100"
+                  placeholder="Örn: GAZ, PETKİM"
                   required
                   className="bg-slate-950 border-slate-800 text-white"
                   data-testid="ad-input"
@@ -152,8 +152,8 @@ const Hammadde = () => {
                   value={formData.birim} 
                   onValueChange={(value) => setFormData({...formData, birim: value})}
                 >
-                  <SelectTrigger className="bg-slate-950 border-slate-800 text-white" data-testid="birim-select">
-                    <SelectValue placeholder="Birim seçin" />
+                  <SelectTrigger className="bg-slate-950 border-slate-800 text-white">
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-slate-900 border-slate-800 text-white">
                     <SelectItem value="kg">kg</SelectItem>
@@ -161,6 +161,36 @@ const Hammadde = () => {
                     <SelectItem value="litre">litre</SelectItem>
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="para_birimi" className="text-slate-300">Para Birimi</Label>
+                <Select 
+                  value={formData.para_birimi} 
+                  onValueChange={(value) => setFormData({...formData, para_birimi: value})}
+                >
+                  <SelectTrigger className="bg-slate-950 border-slate-800 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-slate-900 border-slate-800 text-white">
+                    <SelectItem value="TL">TL</SelectItem>
+                    <SelectItem value="Euro">Euro</SelectItem>
+                    <SelectItem value="Dolar">Dolar</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="birim_fiyat" className="text-slate-300">Birim Fiyat</Label>
+                <Input
+                  id="birim_fiyat"
+                  type="number"
+                  step="0.01"
+                  value={formData.birim_fiyat}
+                  onChange={(e) => setFormData({...formData, birim_fiyat: e.target.value})}
+                  placeholder="0"
+                  className="bg-slate-950 border-slate-800 text-white"
+                />
               </div>
             </div>
 
