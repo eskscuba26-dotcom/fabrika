@@ -69,26 +69,18 @@ const AnaSayfa = () => {
           <Package className="h-6 w-6 text-indigo-400" />
           Hammadde Stokları
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-          {[
-            { key: 'gaz', label: 'GAZ', color: 'from-blue-600 to-blue-700' },
-            { key: 'petkim', label: 'PETKİM', color: 'from-purple-600 to-purple-700' },
-            { key: 'estol', label: 'EŞTOL', color: 'from-cyan-600 to-cyan-700' },
-            { key: 'talk', label: 'TALK', color: 'from-indigo-600 to-indigo-700' },
-            { key: 'masura_100', label: 'MASURA 100', color: 'from-red-600 to-red-700', isInt: true },
-            { key: 'masura_120', label: 'MASURA 120', color: 'from-violet-600 to-violet-700', isInt: true },
-            { key: 'masura_150', label: 'MASURA 150', color: 'from-fuchsia-600 to-fuchsia-700', isInt: true },
-            { key: 'masura_200', label: 'MASURA 200', color: 'from-pink-600 to-pink-700', isInt: true }
-          ].map((item) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+          {hammaddeStok.map((item, index) => (
             <div
-              key={item.key}
-              className={`bg-gradient-to-br ${item.color} rounded-xl p-4 shadow-lg hover:shadow-xl transition-shadow`}
+              key={index}
+              className="bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-xl p-4 shadow-lg hover:shadow-xl transition-shadow"
             >
-              <p className="text-xs font-medium text-white/90 mb-2">{item.label}</p>
-              <p className="text-2xl font-bold text-white">
-                {item.isInt ? formatInteger(hammaddeStok?.[item.key]) : formatNumber(hammaddeStok?.[item.key])}
-              </p>
-              <p className="text-xs text-white/70 mt-1">{item.isInt ? 'adet' : 'kg'}</p>
+              <p className="text-xs font-medium text-white/90 mb-2">{item.ad}</p>
+              <p className="text-2xl font-bold text-white">{formatNumber(item.miktar)}</p>
+              <p className="text-xs text-white/70 mt-1">{item.birim}</p>
+              {item.birim_fiyat > 0 && (
+                <p className="text-xs text-white/60 mt-1">{formatNumber(item.birim_fiyat)} {item.para_birimi}/{item.birim}</p>
+              )}
             </div>
           ))}
         </div>
