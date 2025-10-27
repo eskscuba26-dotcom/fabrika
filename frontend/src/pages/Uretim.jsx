@@ -226,6 +226,7 @@ const Uretim = () => {
                 <th className="text-center py-3 px-4 text-slate-300">Tip</th>
                 <th className="text-right py-3 px-4 text-slate-300">Fire (kg)</th>
                 <th className="text-right py-3 px-4 text-slate-300">Hacim (m³)</th>
+                {isAdmin() && <th className="text-center py-3 px-4 text-slate-300">İşlem</th>}
               </tr>
             </thead>
             <tbody>
