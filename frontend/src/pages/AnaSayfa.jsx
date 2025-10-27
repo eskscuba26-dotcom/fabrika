@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { Package, TrendingUp, Layers, Scissors } from "lucide-react";
+import { Package, TrendingUp, ShoppingCart, DollarSign, Users, Layers, Scissors } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -8,6 +8,8 @@ const API = `${BACKEND_URL}/api`;
 const AnaSayfa = () => {
   const [hammaddeStok, setHammaddeStok] = useState(null);
   const [uretimOzet, setUretimOzet] = useState(null);
+  const [tuketimOzet, setTuketimOzet] = useState(null);
+  const [kullaniciCount, setKullaniciCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -17,13 +19,17 @@ const AnaSayfa = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [hammaddeRes, uretimRes] = await Promise.all([
+      const [hammaddeRes, uretimRes, tuketimRes, kullaniciRes] = await Promise.all([
         axios.get(`${API}/hammadde-stok`),
-        axios.get(`${API}/uretim/ozet`)
+        axios.get(`${API}/uretim/ozet`),
+        axios.get(`${API}/tuketim/ozet`),
+        axios.get(`${API}/kullanici`)
       ]);
       
       setHammaddeStok(hammaddeRes.data);
       setUretimOzet(uretimRes.data);
+      setTuketimOzet(tuketimRes.data);
+      setKullaniciCount(kullaniciRes.data.length);
     } catch (error) {
       console.error("Veri yükleme hatası:", error);
     } finally {
@@ -42,112 +48,133 @@ const AnaSayfa = () => {
     return new Intl.NumberFormat('tr-TR').format(num || 0);
   };
 
-  const hammaddeler = [
-    { key: 'gaz', label: 'GAZ', icon: '🔵', unit: 'kg', gradient: 'from-blue-500 to-blue-600' },
-    { key: 'petkim', label: 'PETKİM', icon: '🟣', unit: 'kg', gradient: 'from-purple-500 to-purple-600' },
-    { key: 'estol', label: 'EŞTOL', icon: '🔷', unit: 'kg', gradient: 'from-cyan-500 to-cyan-600' },
-    { key: 'talk', label: 'TALK', icon: '🟪', unit: 'kg', gradient: 'from-indigo-500 to-indigo-600' },
-    { key: 'masura_100', label: 'MASURA 100', icon: '🔴', unit: 'adet', gradient: 'from-red-500 to-red-600', isInteger: true },
-    { key: 'masura_120', label: 'MASURA 120', icon: '🟣', unit: 'adet', gradient: 'from-violet-500 to-violet-600', isInteger: true },
-    { key: 'masura_150', label: 'MASURA 150', icon: '🟣', unit: 'adet', gradient: 'from-fuchsia-500 to-fuchsia-600', isInteger: true },
-    { key: 'masura_200', label: 'MASURA 200', icon: '🟣', unit: 'adet', gradient: 'from-pink-500 to-pink-600', isInteger: true }
-  ];
-
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6" data-testid="ana-sayfa">
-      {/* Hammadde Stokları - 8 Kart Tek Satırda */}
+    <div className="space-y-8" data-testid="ana-sayfa">
       <div>
-        <h2 className="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <Package className="h-5 w-5" />
+        <h1 className="text-3xl font-bold text-white mb-2">Dashboard</h1>
+        <p className="text-slate-400">Tüm sistemin genel görünümü</p>
+      </div>
+
+      {/* Hammadde Stokları */}
+      <section>
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <Package className="h-6 w-6 text-indigo-400" />
           Hammadde Stokları
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
-          {hammaddeler.map((item) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+          {[
+            { key: 'gaz', label: 'GAZ', color: 'from-blue-600 to-blue-700' },
+            { key: 'petkim', label: 'PETKİM', color: 'from-purple-600 to-purple-700' },
+            { key: 'estol', label: 'EŞTOL', color: 'from-cyan-600 to-cyan-700' },
+            { key: 'talk', label: 'TALK', color: 'from-indigo-600 to-indigo-700' },
+            { key: 'masura_100', label: 'MASURA 100', color: 'from-red-600 to-red-700', isInt: true },
+            { key: 'masura_120', label: 'MASURA 120', color: 'from-violet-600 to-violet-700', isInt: true },
+            { key: 'masura_150', label: 'MASURA 150', color: 'from-fuchsia-600 to-fuchsia-700', isInt: true },
+            { key: 'masura_200', label: 'MASURA 200', color: 'from-pink-600 to-pink-700', isInt: true }
+          ].map((item) => (
             <div
               key={item.key}
-              className={`bg-gradient-to-br ${item.gradient} rounded-lg p-3 shadow-md hover:shadow-lg transition-shadow`}
-              data-testid={`hammadde-${item.key}`}
+              className={`bg-gradient-to-br ${item.color} rounded-xl p-4 shadow-lg hover:shadow-xl transition-shadow`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-lg">{item.icon}</span>
-                <Package className="h-4 w-4 text-white/80" />
-              </div>
-              <p className="text-xs font-medium text-white/90 mb-1">{item.label}</p>
-              <p className="text-xl font-bold text-white" data-testid={`${item.key}-value`}>
-                {item.isInteger 
-                  ? formatInteger(hammaddeStok?.[item.key]) 
-                  : formatNumber(hammaddeStok?.[item.key])}
+              <p className="text-xs font-medium text-white/90 mb-2">{item.label}</p>
+              <p className="text-2xl font-bold text-white">
+                {item.isInt ? formatInteger(hammaddeStok?.[item.key]) : formatNumber(hammaddeStok?.[item.key])}
               </p>
-              <p className="text-[10px] text-white/70">{item.unit}</p>
+              <p className="text-xs text-white/70 mt-1">{item.isInt ? 'adet' : 'kg'}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Üretim & Stok - 3 Kart Tek Satırda */}
-      <div>
-        <h2 className="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <TrendingUp className="h-5 w-5" />
-          Üretim & Stok
+      {/* Üretim & Stok */}
+      <section>
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <TrendingUp className="h-6 w-6 text-green-400" />
+          Üretim & Stok Durumu
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {/* Toplam Üretim */}
-          <div
-            className="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-3 shadow-md hover:shadow-lg transition-shadow"
-            data-testid="toplam-uretim-card"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-lg">🟢</span>
-              <TrendingUp className="h-4 w-4 text-white/80" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-gradient-to-br from-green-600 to-green-700 rounded-xl p-6 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
+              <TrendingUp className="h-8 w-8 text-white/80" />
+              <span className="text-3xl">📈</span>
             </div>
-            <p className="text-xs font-medium text-white/90 mb-1">Toplam Üretim</p>
-            <p className="text-xl font-bold text-white" data-testid="toplam-uretim-value">
-              {formatInteger(uretimOzet?.toplam_uretim)}
-            </p>
-            <p className="text-[10px] text-white/70">adet</p>
+            <p className="text-sm text-white/90 mb-1">Toplam Üretim</p>
+            <p className="text-4xl font-bold text-white">{formatInteger(uretimOzet?.toplam_uretim)}</p>
+            <p className="text-xs text-white/70 mt-2">adet</p>
           </div>
 
-          {/* Normal Stok */}
-          <div
-            className="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg p-3 shadow-md hover:shadow-lg transition-shadow"
-            data-testid="normal-stok-card"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-lg">🟢</span>
-              <Layers className="h-4 w-4 text-white/80" />
+          <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl p-6 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
+              <Layers className="h-8 w-8 text-white/80" />
+              <span className="text-3xl">📦</span>
             </div>
-            <p className="text-xs font-medium text-white/90 mb-1">Normal Stok</p>
-            <p className="text-xl font-bold text-white" data-testid="normal-stok-value">
-              {formatInteger(uretimOzet?.normal_stok)}
-            </p>
-            <p className="text-[10px] text-white/70">adet</p>
+            <p className="text-sm text-white/90 mb-1">Normal Stok</p>
+            <p className="text-4xl font-bold text-white">{formatInteger(uretimOzet?.normal_stok)}</p>
+            <p className="text-xs text-white/70 mt-2">adet</p>
           </div>
 
-          {/* Kesilmiş Stok */}
-          <div
-            className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg p-3 shadow-md hover:shadow-lg transition-shadow"
-            data-testid="kesilmis-stok-card"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-lg">🟧</span>
-              <Scissors className="h-4 w-4 text-white/80" />
+          <div className="bg-gradient-to-br from-orange-600 to-orange-700 rounded-xl p-6 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
+              <Scissors className="h-8 w-8 text-white/80" />
+              <span className="text-3xl">✂️</span>
             </div>
-            <p className="text-xs font-medium text-white/90 mb-1">Kesilmiş Stok</p>
-            <p className="text-xl font-bold text-white" data-testid="kesilmis-stok-value">
-              {formatInteger(uretimOzet?.kesilmis_stok)}
-            </p>
-            <p className="text-[10px] text-white/70">adet</p>
+            <p className="text-sm text-white/90 mb-1">Kesilmiş Stok</p>
+            <p className="text-4xl font-bold text-white">{formatInteger(uretimOzet?.kesilmis_stok)}</p>
+            <p className="text-xs text-white/70 mt-2">adet</p>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Tüketim Özeti */}
+      <section>
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <ShoppingCart className="h-6 w-6 text-yellow-400" />
+          Toplam Tüketim
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {[
+            { key: 'petkim', label: 'Petkim', color: 'from-purple-600/20 to-purple-600/10' },
+            { key: 'estol', label: 'Eştol', color: 'from-cyan-600/20 to-cyan-600/10' },
+            { key: 'talk', label: 'Talk', color: 'from-indigo-600/20 to-indigo-600/10' },
+            { key: 'fire', label: 'Fire', color: 'from-orange-600/20 to-orange-600/10' },
+            { key: 'gaz', label: 'Gaz', color: 'from-blue-600/20 to-blue-600/10' }
+          ].map((item) => (
+            <div
+              key={item.key}
+              className={`bg-gradient-to-br ${item.color} border border-slate-700 rounded-lg p-4`}
+            >
+              <p className="text-sm text-slate-400 mb-1">{item.label}</p>
+              <p className="text-2xl font-bold text-white">{formatNumber(tuketimOzet?.[item.key])}</p>
+              <p className="text-xs text-slate-500 mt-1">kg</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Kullanıcı Sayısı */}
+      <section>
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <Users className="h-6 w-6 text-pink-400" />
+          Kullanıcı İstatistikleri
+        </h2>
+        <div className="bg-gradient-to-br from-pink-600 to-pink-700 rounded-xl p-6 shadow-lg inline-block">
+          <div className="flex items-center gap-4">
+            <Users className="h-12 w-12 text-white/80" />
+            <div>
+              <p className="text-sm text-white/90 mb-1">Toplam Kayıtlı Kullanıcı</p>
+              <p className="text-4xl font-bold text-white">{kullaniciCount}</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

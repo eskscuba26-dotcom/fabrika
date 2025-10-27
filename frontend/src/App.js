@@ -1,94 +1,138 @@
 import { useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import AnaSayfa from "@/pages/AnaSayfa";
+import Hammadde from "@/pages/Hammadde";
 import Tuketim from "@/pages/Tuketim";
 import Uretim from "@/pages/Uretim";
 import Maliyet from "@/pages/Maliyet";
-import { Package2 } from "lucide-react";
+import Kullanici from "@/pages/Kullanici";
+import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X } from "lucide-react";
 
-function App() {
-  const [activeTab, setActiveTab] = useState("/");
+function Sidebar({ isOpen, toggleSidebar }) {
+  const location = useLocation();
+
+  const menuItems = [
+    { path: "/", icon: Home, label: "Ana Sayfa" },
+    { path: "/hammadde", icon: Package, label: "Hammadde Stok" },
+    { path: "/tuketim", icon: ShoppingCart, label: "Tüketim" },
+    { path: "/uretim", icon: TrendingUp, label: "Üretim" },
+    { path: "/maliyet", icon: DollarSign, label: "Maliyet" },
+    { path: "/kullanici", icon: Users, label: "Kullanıcı Kayıtları" },
+  ];
 
   return (
-    <div className="App min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <BrowserRouter>
-        {/* Navbar */}
-        <nav className="bg-white shadow-md border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between h-16">
-              <div className="flex items-center space-x-3">
-                <Package2 className="h-8 w-8 text-indigo-600" />
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                  Fabrika Stok Sistemi
-                </h1>
-              </div>
-              
-              <div className="flex space-x-1 items-center">
-                <Link
-                  to="/"
-                  onClick={() => setActiveTab("/")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    activeTab === "/"
-                      ? "bg-indigo-600 text-white shadow-lg"
-                      : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                  data-testid="ana-sayfa-btn"
-                >
-                  Ana Sayfa
-                </Link>
-                <Link
-                  to="/tuketim"
-                  onClick={() => setActiveTab("/tuketim")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    activeTab === "/tuketim"
-                      ? "bg-indigo-600 text-white shadow-lg"
-                      : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                  data-testid="tuketim-btn"
-                >
-                  Tüketim
-                </Link>
-                <Link
-                  to="/uretim"
-                  onClick={() => setActiveTab("/uretim")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    activeTab === "/uretim"
-                      ? "bg-indigo-600 text-white shadow-lg"
-                      : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                  data-testid="uretim-btn"
-                >
-                  Üretim
-                </Link>
-                <Link
-                  to="/maliyet"
-                  onClick={() => setActiveTab("/maliyet")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    activeTab === "/maliyet"
-                      ? "bg-indigo-600 text-white shadow-lg"
-                      : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                  data-testid="maliyet-btn"
-                >
-                  Maliyet
-                </Link>
-              </div>
+    <>
+      {/* Mobile overlay */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={toggleSidebar}
+        />
+      )}
+
+      {/* Sidebar */}
+      <div
+        className={`fixed top-0 left-0 h-screen bg-slate-900 border-r border-slate-700 z-50 transition-transform duration-300 ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        } lg:translate-x-0 w-64`}
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-slate-700 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Package className="h-8 w-8 text-indigo-400" />
+            <div>
+              <h1 className="text-lg font-bold text-white">Fabrika Stok</h1>
+              <p className="text-xs text-slate-400">Yönetim Sistemi</p>
             </div>
           </div>
+          <button
+            onClick={toggleSidebar}
+            className="lg:hidden text-slate-400 hover:text-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Menu */}
+        <nav className="p-4 space-y-1">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => window.innerWidth < 1024 && toggleSidebar()}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                  isActive
+                    ? "bg-indigo-600 text-white shadow-lg"
+                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                }`}
+                data-testid={`menu-${item.path.slice(1) || 'ana'}`}
+              >
+                <Icon className="h-5 w-5" />
+                <span className="font-medium">{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Routes */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Footer */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-700">
+          <div className="text-xs text-slate-500 text-center">
+            © 2025 Fabrika Stok
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function AppContent() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  return (
+    <div className="flex h-screen bg-slate-950 text-white">
+      <Sidebar isOpen={sidebarOpen} toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col lg:ml-64">
+        {/* Top Bar */}
+        <header className="bg-slate-900 border-b border-slate-700 px-6 py-4 flex items-center justify-between">
+          <button
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="lg:hidden text-slate-300 hover:text-white"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+          <h2 className="text-xl font-bold text-white">Fabrika Stok Sistemi</h2>
+          <div className="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center">
+            <span className="text-sm font-bold">FS</span>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="flex-1 overflow-y-auto p-6">
           <Routes>
             <Route path="/" element={<AnaSayfa />} />
+            <Route path="/hammadde" element={<Hammadde />} />
             <Route path="/tuketim" element={<Tuketim />} />
             <Route path="/uretim" element={<Uretim />} />
             <Route path="/maliyet" element={<Maliyet />} />
+            <Route path="/kullanici" element={<Kullanici />} />
           </Routes>
-        </div>
-      </BrowserRouter>
+        </main>
+      </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 
