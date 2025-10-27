@@ -1,13 +1,15 @@
 import { useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import Login from "@/pages/Login";
 import AnaSayfa from "@/pages/AnaSayfa";
 import Hammadde from "@/pages/Hammadde";
 import Tuketim from "@/pages/Tuketim";
 import Uretim from "@/pages/Uretim";
 import Maliyet from "@/pages/Maliyet";
 import Kullanici from "@/pages/Kullanici";
-import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X } from "lucide-react";
+import { Home, Package, TrendingUp, ShoppingCart, DollarSign, Users, Menu, X, LogOut, Shield } from "lucide-react";
 
 function Sidebar({ isOpen, toggleSidebar }) {
   const location = useLocation();
