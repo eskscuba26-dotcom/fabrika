@@ -255,7 +255,8 @@ async def get_all_users(current_user: dict = Depends(require_admin)):
 
 # Hammadde Stok endpoints
 @api_router.get("/hammadde-stok", response_model=HammaddeStok)
-async def get_hammadde_stok():
+async def get_hammadde_stok(current_user: dict = Depends(get_current_user)):
+    """Herkes görüntüleyebilir"""
     """Güncel hammadde stok durumunu getir"""
     stok = await db.hammadde_stok.find_one({}, {"_id": 0})
     
