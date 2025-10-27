@@ -202,6 +202,57 @@ class MaliyetItem(BaseModel):
 async def root():
     return {"message": "Fabrika Stok Sistemi"}
 
+# Authentication Routes
+@api_router.post("/auth/login", response_model=Token)
+async def login(user: UserLogin):
+    db_user = await db.users.find_one({"username": user.username}, {"_id": 0})
+    if not db_user or not verify_password(user.password, db_user["password_hash"]):
+        raise HTTPException(status_code=401, detail="Kullanıcı adı veya şifre hatalı")
+    
+    access_token = create_access_token({"sub": db_user["username"], "role": db_user["role"]})
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "role": db_user["role"],
+        "username": db_user["username"]
+    }
+
+@api_router.post("/auth/register", response_model=Token)
+async def register(user: UserRegister, current_user: dict = Depends(require_admin)):
+    """Sadece admin kullanıcı ekleyebilir"""
+    existing_user = await db.users.find_one({"username": user.username})
+    if existing_user:
+        raise HTTPException(status_code=400, detail="Bu kullanıcı adı zaten kullanılıyor")
+    
+    user_auth = UserAuth(
+        username=user.username,
+        password_hash=get_password_hash(user.password),
+        role=user.role
+    )
+    
+    doc = user_auth.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.users.insert_one(doc)
+    
+    access_token = create_access_token({"sub": user.username, "role": user.role})
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "role": user.role,
+        "username": user.username
+    }
+
+@api_router.get("/auth/me")
+async def get_current_user_info(current_user: dict = Depends(get_current_user)):
+    return current_user
+
+@api_router.get("/auth/users")
+async def get_all_users(current_user: dict = Depends(require_admin)):
+    """Tüm kullanıcıları listele - Sadece admin"""
+    users = await db.users.find({}, {"_id": 0, "password_hash": 0}).to_list(1000)
+    return users
+
 # Hammadde Stok endpoints
 @api_router.get("/hammadde-stok", response_model=HammaddeStok)
 async def get_hammadde_stok():
