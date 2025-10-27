@@ -60,6 +60,7 @@ const Tuketim = () => {
       setLoading(true);
       const payload = {
         tarih: formData.tarih,
+        makine: formData.makine,
         petkim: parseFloat(formData.petkim) || 0,
         estol: parseFloat(formData.estol) || 0,
         talk: parseFloat(formData.talk) || 0,
