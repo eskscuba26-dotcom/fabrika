@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,9 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
+from collections import defaultdict
 
 
 ROOT_DIR = Path(__file__).parent
@@ -27,44 +28,203 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class TuketimCreate(BaseModel):
+    tarih: str  # YYYY-MM-DD format
+    petkim: float
+    estol: float
+    talk: float
+    fire: float
+    gaz: float
+
+class Tuketim(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    tarih: str
+    petkim: float
+    estol: float
+    talk: float
+    fire: float
+    gaz: float
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class UretimCreate(BaseModel):
+    tarih: str  # YYYY-MM-DD format
+    model: str
+    hacim: float  # m³
+    fire: float  # kg
 
-# Add your routes to the router instead of directly to app
+class Uretim(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    tarih: str
+    model: str
+    hacim: float
+    fire: float
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class MaliyetItem(BaseModel):
+    tarih: str
+    model: str
+    hacim: float
+    fire: float
+    gaz_payi: float
+    petkim: float
+    estol: float
+    talk: float
+    toplam_hammadde: float
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Fabrika Stok Sistemi"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+# Tüketim endpoints
+@api_router.post("/tuketim", response_model=Tuketim)
+async def create_tuketim(input: TuketimCreate):
+    tuketim_dict = input.model_dump()
+    tuketim_obj = Tuketim(**tuketim_dict)
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    doc = tuketim_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    await db.tuketim.insert_one(doc)
+    return tuketim_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.get("/tuketim", response_model=List[Tuketim])
+async def get_tuketim():
+    tuketim_list = await db.tuketim.find({}, {"_id": 0}).sort("tarih", -1).to_list(1000)
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    for item in tuketim_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
     
-    return status_checks
+    return tuketim_list
+
+@api_router.get("/tuketim/ozet")
+async def get_tuketim_ozet():
+    """Tüm tüketimlerin toplam özeti"""
+    tuketim_list = await db.tuketim.find({}, {"_id": 0}).to_list(1000)
+    
+    ozet = {
+        "petkim": 0,
+        "estol": 0,
+        "talk": 0,
+        "fire": 0,
+        "gaz": 0
+    }
+    
+    for item in tuketim_list:
+        ozet["petkim"] += item.get("petkim", 0)
+        ozet["estol"] += item.get("estol", 0)
+        ozet["talk"] += item.get("talk", 0)
+        ozet["fire"] += item.get("fire", 0)
+        ozet["gaz"] += item.get("gaz", 0)
+    
+    return ozet
+
+# Üretim endpoints
+@api_router.post("/uretim", response_model=Uretim)
+async def create_uretim(input: UretimCreate):
+    uretim_dict = input.model_dump()
+    uretim_obj = Uretim(**uretim_dict)
+    
+    doc = uretim_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.uretim.insert_one(doc)
+    return uretim_obj
+
+@api_router.get("/uretim", response_model=List[Uretim])
+async def get_uretim():
+    uretim_list = await db.uretim.find({}, {"_id": 0}).sort("tarih", -1).to_list(1000)
+    
+    for item in uretim_list:
+        if isinstance(item.get('created_at'), str):
+            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    
+    return uretim_list
+
+# Maliyet endpoint
+@api_router.get("/maliyet", response_model=List[MaliyetItem])
+async def get_maliyet():
+    """
+    Maliyet hesaplama:
+    1. Günün tüm makinelerinin tüketimlerini topla
+    2. Tüm üretimleri getir
+    3. Toplam hacim hesapla
+    4. Gaz tüketimini modellerin hacim oranına göre paylaştır
+    """
+    # Tüm tüketim ve üretim verilerini al
+    tuketim_list = await db.tuketim.find({}, {"_id": 0}).to_list(1000)
+    uretim_list = await db.uretim.find({}, {"_id": 0}).to_list(1000)
+    
+    # Tarihe göre tüketim map'i oluştur
+    tuketim_map = {}
+    for t in tuketim_list:
+        tuketim_map[t['tarih']] = t
+    
+    # Tarihe göre üretimleri grupla
+    uretim_by_date = defaultdict(list)
+    for u in uretim_list:
+        uretim_by_date[u['tarih']].append(u)
+    
+    maliyet_list = []
+    
+    for tarih, uretimler in uretim_by_date.items():
+        # O günün tüketimi var mı?
+        tuketim = tuketim_map.get(tarih)
+        if not tuketim:
+            # Tüketim yoksa, sadece üretim bilgilerini göster
+            for uretim in uretimler:
+                maliyet_list.append(MaliyetItem(
+                    tarih=uretim['tarih'],
+                    model=uretim['model'],
+                    hacim=uretim['hacim'],
+                    fire=uretim['fire'],
+                    gaz_payi=0,
+                    petkim=0,
+                    estol=0,
+                    talk=0,
+                    toplam_hammadde=0
+                ))
+            continue
+        
+        # Toplam hacim hesapla
+        toplam_hacim = sum(u['hacim'] for u in uretimler)
+        
+        if toplam_hacim == 0:
+            continue
+        
+        # Her üretim için gaz payını hesapla
+        for uretim in uretimler:
+            hacim_orani = uretim['hacim'] / toplam_hacim
+            gaz_payi = tuketim['gaz'] * hacim_orani
+            
+            # Diğer hammaddeleri de oranla
+            petkim_payi = tuketim['petkim'] * hacim_orani
+            estol_payi = tuketim['estol'] * hacim_orani
+            talk_payi = tuketim['talk'] * hacim_orani
+            
+            toplam = gaz_payi + petkim_payi + estol_payi + talk_payi + uretim['fire']
+            
+            maliyet_list.append(MaliyetItem(
+                tarih=uretim['tarih'],
+                model=uretim['model'],
+                hacim=uretim['hacim'],
+                fire=uretim['fire'],
+                gaz_payi=round(gaz_payi, 2),
+                petkim=round(petkim_payi, 2),
+                estol=round(estol_payi, 2),
+                talk=round(talk_payi, 2),
+                toplam_hammadde=round(toplam, 2)
+            ))
+    
+    # Tarihe göre sırala (yeniden eskiye)
+    maliyet_list.sort(key=lambda x: x.tarih, reverse=True)
+    
+    return maliyet_list
 
 # Include the router in the main app
 app.include_router(api_router)
