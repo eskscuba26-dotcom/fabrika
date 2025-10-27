@@ -36,7 +36,7 @@ function Sidebar({ isOpen, toggleSidebar }) {
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-screen bg-slate-900 border-r border-slate-700 z-50 transition-transform duration-300 ${
+        className={`fixed top-0 left-0 h-screen bg-black border-r border-slate-800 z-50 transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0 w-64`}
       >
