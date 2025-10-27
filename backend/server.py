@@ -582,6 +582,21 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    # İlk admin kullanıcısını oluştur
+    admin_exists = await db.users.find_one({"role": "admin"})
+    if not admin_exists:
+        admin_user = UserAuth(
+            username="admin",
+            password_hash=get_password_hash("admin123"),  # Varsayılan şifre
+            role="admin"
+        )
+        doc = admin_user.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        await db.users.insert_one(doc)
+        logger.info("✅ İlk admin kullanıcısı oluşturuldu: admin / admin123")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
