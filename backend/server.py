@@ -429,7 +429,8 @@ async def get_uretim_ozet(current_user: dict = Depends(get_current_user)):
 
 # Kullanıcı endpoints
 @api_router.post("/kullanici", response_model=Kullanici)
-async def create_kullanici(input: KullaniciCreate):
+async def create_kullanici(input: KullaniciCreate, current_user: dict = Depends(require_admin)):
+    """Kullanıcı kaydı ekle - Sadece admin"""
     kullanici_dict = input.model_dump()
     kullanici_obj = Kullanici(**kullanici_dict)
     
